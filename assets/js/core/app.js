@@ -313,15 +313,15 @@ function initSmmHeroVisualHeight() {
   setHeight();
 }
 
-/** Progressive disclosure for the Personal Branding hero copy. */
-function initPersonalBrandingHeroReadMore() {
-  const button = document.querySelector('.pb-hero__more-toggle');
+/** Shared progressive-disclosure helper for hero supporting paragraphs. */
+function bindHeroReadMoreToggle(toggleSelector, labelSelector, introId, conclusionId) {
+  const button = document.querySelector(toggleSelector);
   if (!button) return;
 
   const content = document.getElementById(button.getAttribute('aria-controls'));
-  const label = button.querySelector('.pb-hero__more-label');
-  const intro = document.getElementById('pb-hero-intro');
-  const conclusion = document.getElementById('pb-hero-conclusion');
+  const label = button.querySelector(labelSelector);
+  const intro = document.getElementById(introId);
+  const conclusion = document.getElementById(conclusionId);
   if (!content || !label || !intro || !conclusion) return;
 
   button.addEventListener('click', () => {
@@ -332,6 +332,16 @@ function initPersonalBrandingHeroReadMore() {
     label.textContent = nextState ? 'Read less' : 'Read more';
     (nextState ? conclusion : intro).append(' ', button);
   });
+}
+
+/** Progressive disclosure for the Personal Branding hero copy. */
+function initPersonalBrandingHeroReadMore() {
+  bindHeroReadMoreToggle('.pb-hero__more-toggle', '.pb-hero__more-label', 'pb-hero-intro', 'pb-hero-conclusion');
+}
+
+/** Progressive disclosure for the Influencer Marketing hero copy. */
+function initInfluencerHeroReadMore() {
+  bindHeroReadMoreToggle('.infl-hero__more-toggle', '.infl-hero__more-label', 'infl-hero-intro', 'infl-hero-conclusion');
 }
 
 /** Progressive disclosure for the Personal Branding service-scope cards. */
@@ -1823,6 +1833,7 @@ function initAnimations() {
   initSmmHeroReadMore();
   initSmmHeroVisualHeight();
   initPersonalBrandingHeroReadMore();
+  initInfluencerHeroReadMore();
   initPersonalBrandingServiceReadMore();
   initPersonalBrandingRecognitionScroll();
   initApplicationEcosystem();
