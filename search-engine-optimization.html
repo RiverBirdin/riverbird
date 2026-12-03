@@ -14,7 +14,7 @@
 
   <link class="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
-<link rel="manifest" href="assets/img/site.webmanifest">
+  <link rel="manifest" href="assets/img/site.webmanifest">
   <meta name="theme-color" content="#F55D2D">
 </head>
 
@@ -37,21 +37,34 @@
           <h1 class="display-text hero__title">
             SEO Services in Trichy for <span class="text-primary-color">Better Organic Search Visibility</span>
           </h1>
-          <p class="body-text hero__desc" style="margin-bottom: 12px;">
-            When potential customers search for products or services your business offers, your website needs to be relevant, accessible and useful enough to compete for their attention.
+          <p class="body-text hero__desc" id="seo-hero-intro" style="margin-bottom: 12px;">
+            When potential customers search for products or services your business offers, your website needs to be
+            relevant, accessible and useful enough to compete for their attention.
+            <button class="seo-hero__more-toggle" type="button" aria-expanded="false" aria-controls="seo-hero-more">
+              <span class="seo-hero__more-label">Read more</span><span class="seo-hero__more-icon"
+                aria-hidden="true">→</span>
+            </button>
           </p>
-          <p class="body-text hero__desc" style="margin-bottom: 12px;">
-            But improving search visibility involves more than adding keywords to website content. Technical issues, poorly targeted pages, unclear website structure and content that does not address customer needs can all limit your organic search performance.
-          </p>
-          <p class="body-text hero__desc" style="margin-bottom: 12px;">
-            RiverBird provides SEO services in Trichy as part of its digital marketing solutions. Our published SEO capabilities include technical SEO, e-commerce optimisation and search-focused content strategy.
-          </p>
-          <p class="body-text hero__desc" style="margin-bottom: 12px;">
-            We focus on improving the parts of your website that influence how search engines discover, understand and present your pages, while keeping your business goals and target customers in view.
-          </p>
-          <p class="body-text hero__desc" style="margin-bottom: 24px;">
-            Whether you operate a local business, an online store or a company serving customers across India, the SEO strategy should reflect what you offer, how people search for it and which pages can best answer their needs.
-          </p>
+          <div class="seo-hero__more" id="seo-hero-more" hidden>
+            <p class="body-text hero__desc" style="margin-bottom: 12px;">
+              But improving search visibility involves more than adding keywords to website content. Technical issues,
+              poorly targeted pages, unclear website structure and content that does not address customer needs can all
+              limit your organic search performance.
+            </p>
+            <p class="body-text hero__desc" style="margin-bottom: 12px;">
+              RiverBird provides SEO services in Trichy as part of its digital marketing solutions. Our published SEO
+              capabilities include technical SEO, e-commerce optimisation and search-focused content strategy.
+            </p>
+            <p class="body-text hero__desc" style="margin-bottom: 12px;">
+              We focus on improving the parts of your website that influence how search engines discover, understand and
+              present your pages, while keeping your business goals and target customers in view.
+            </p>
+            <p class="body-text hero__desc" id="seo-hero-conclusion" style="margin-bottom: 24px;">
+              Whether you operate a local business, an online store or a company serving customers across India, the SEO
+              strategy should reflect what you offer, how people search for it and which pages can best answer their
+              needs.
+            </p>
+          </div>
           <div class="hero__actions">
             <a href="contact.html" class="btn btn--primary magnetic-btn">Discuss Your SEO Requirements
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
@@ -285,99 +298,163 @@
       <div class="container">
         <div class="section-header center reveal" style="margin-bottom: 48px;">
           <span class="label-text">Comprehensive SEO Architecture</span>
-          <h2 class="h2">SEO Services That Address <span class="text-primary-color">Different Parts of Your Website</span></h2>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto;">SEO involves several connected areas. The right combination depends on your website condition, business model, competition and target search intent.</p>
+          <h2 class="h2">SEO Services That Address <span class="text-primary-color">Different Parts of Your
+              Website</span></h2>
+          <p class="body-text" style="max-width: 800px; margin: 0 auto;">SEO involves several connected areas. The right
+            combination depends on your website condition, business model, competition and target search intent.</p>
         </div>
 
         <div class="rb-clean-grid-3">
           <div class="rb-clean-card reveal">
             <div class="rb-clean-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
             </div>
             <h3 class="rb-clean-card-title">Technical SEO – Improve the Foundation</h3>
-            <p class="body-text" style="font-size: 0.95rem; margin-bottom: 14px;">Technical problems can make it difficult for search engines to access and interpret important website pages. Technical SEO focuses on identifying and resolving issues affecting crawling, indexing, website structure and performance.</p>
-            <p class="body-text" style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark);">Areas requiring attention include:</p>
+            <p class="body-text" style="font-size: 0.95rem; margin-bottom: 14px;">Technical problems can make it
+              difficult for search engines to access and interpret important website pages. Technical SEO focuses on
+              identifying and resolving issues affecting crawling, indexing, website structure and performance.</p>
+            <p class="body-text"
+              style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark);">Areas requiring
+              attention include:</p>
             <ul class="rb-clean-list" style="margin-bottom: 14px;">
               <li>Crawlability and indexing issues</li>
               <li>XML sitemap and robots.txt configuration</li>
-              <li>Canonical tags and duplicate URL management</li>
-              <li>Broken links and unnecessary redirect chains</li>
-              <li>Website loading performance &amp; Core Web Vitals</li>
-              <li>Structured data implementation &amp; internal linking</li>
+              <li class="seo-service-card__extra-point" hidden>Canonical tags and duplicate URL management</li>
+              <li class="seo-service-card__extra-point" hidden>Broken links and unnecessary redirect chains</li>
+              <li class="seo-service-card__extra-point" hidden>Website loading performance &amp; Core Web Vitals</li>
+              <li class="seo-service-card__extra-point" hidden>Structured data implementation &amp; internal linking
+              </li>
             </ul>
-            <p class="body-text" style="font-size: 0.85rem; color: var(--text-muted);">For example, an e-commerce website may contain several similar URLs created through product filters. Technical SEO establishes an accessible and organised website foundation.</p>
+            <button class="seo-service-card__more-toggle" type="button" aria-expanded="false"
+              aria-controls="seo-service-more-1"><span>Read more</span><b aria-hidden="true">+</b></button>
+            <p class="body-text seo-service-card__more" id="seo-service-more-1" hidden
+              style="font-size: 0.85rem; color: var(--text-muted);">For example, an e-commerce website may contain
+              several similar URLs created through product filters. Technical SEO establishes an accessible and
+              organised website foundation.</p>
           </div>
 
           <div class="rb-clean-card reveal">
             <div class="rb-clean-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
             </div>
             <h3 class="rb-clean-card-title">On-Page SEO – Relevant to Target Search</h3>
-            <p class="body-text" style="font-size: 0.95rem; margin-bottom: 14px;">On-page optimisation improves individual web pages so their content and structure communicate their subject clearly. This requires understanding the searcher's purpose before deciding which elements to change.</p>
-            <p class="body-text" style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark);">Relevant optimisation areas:</p>
+            <p class="body-text" style="font-size: 0.95rem; margin-bottom: 14px;">On-page optimisation improves
+              individual web pages so their content and structure communicate their subject clearly. This requires
+              understanding the searcher's purpose before deciding which elements to change.</p>
+            <p class="body-text"
+              style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark);">Relevant
+              optimisation areas:</p>
             <ul class="rb-clean-list" style="margin-bottom: 14px;">
               <li>SEO title and meta description</li>
               <li>H1, H2 and H3 heading structure</li>
-              <li>Primary and supporting keyword placement</li>
-              <li>Search-intent alignment and content readability</li>
-              <li>Descriptive image names and alternative text</li>
-              <li>Internal links between relevant pages &amp; clean URLs</li>
+              <li class="seo-service-card__extra-point" hidden>Primary and supporting keyword placement</li>
+              <li class="seo-service-card__extra-point" hidden>Search-intent alignment and content readability</li>
+              <li class="seo-service-card__extra-point" hidden>Descriptive image names and alternative text</li>
+              <li class="seo-service-card__extra-point" hidden>Internal links between relevant pages &amp; clean URLs
+              </li>
             </ul>
-            <p class="body-text" style="font-size: 0.85rem; color: var(--text-muted);">Every important page should have a clear purpose. A service page should explain that service in detail instead of repeating homepage generalities.</p>
+            <button class="seo-service-card__more-toggle" type="button" aria-expanded="false"
+              aria-controls="seo-service-more-2"><span>Read more</span><b aria-hidden="true">+</b></button>
+            <p class="body-text seo-service-card__more" id="seo-service-more-2" hidden
+              style="font-size: 0.85rem; color: var(--text-muted);">Every important page should have a clear purpose. A
+              service page should explain that service in detail instead of repeating homepage generalities.</p>
           </div>
 
           <div class="rb-clean-card reveal">
             <div class="rb-clean-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
             </div>
             <h3 class="rb-clean-card-title">Content SEO – Useful Customer Content</h3>
-            <p class="body-text" style="font-size: 0.95rem; margin-bottom: 14px;">Search-focused content should answer the questions and requirements of the people you want to reach. Publishing more articles does not automatically create better organic visibility.</p>
-            <p class="body-text" style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark);">Content SEO scope:</p>
+            <p class="body-text" style="font-size: 0.95rem; margin-bottom: 14px;">Search-focused content should answer
+              the questions and requirements of the people you want to reach. Publishing more articles does not
+              automatically create better organic visibility.</p>
+            <p class="body-text"
+              style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark);">Content SEO
+              scope:</p>
             <ul class="rb-clean-list" style="margin-bottom: 14px;">
               <li>Search-intent-based content planning</li>
               <li>Service-page content optimisation</li>
-              <li>Topic and keyword mapping</li>
-              <li>Content gap identification</li>
-              <li>Relevant blog and resource planning</li>
-              <li>Improving outdated or incomplete content</li>
+              <li class="seo-service-card__extra-point" hidden>Topic and keyword mapping</li>
+              <li class="seo-service-card__extra-point" hidden>Content gap identification</li>
+              <li class="seo-service-card__extra-point" hidden>Relevant blog and resource planning</li>
+              <li class="seo-service-card__extra-point" hidden>Improving outdated or incomplete content</li>
             </ul>
-            <p class="body-text" style="font-size: 0.85rem; color: var(--text-muted);">The objective is to provide useful information while making the relationship between your services and customer searches easy to understand.</p>
+            <button class="seo-service-card__more-toggle" type="button" aria-expanded="false"
+              aria-controls="seo-service-more-3"><span>Read more</span><b aria-hidden="true">+</b></button>
+            <p class="body-text seo-service-card__more" id="seo-service-more-3" hidden
+              style="font-size: 0.85rem; color: var(--text-muted);">The objective is to provide useful information while
+              making the relationship between your services and customer searches easy to understand.</p>
           </div>
 
           <div class="rb-clean-card reveal">
             <div class="rb-clean-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
             </div>
             <h3 class="rb-clean-card-title">Local SEO – Location-Based Searches</h3>
-            <p class="body-text" style="font-size: 0.95rem; margin-bottom: 14px;">For businesses that depend on customers within a particular geographical area, local search visibility can be especially relevant. Someone searching in Trichy may be looking for a nearby provider.</p>
-            <p class="body-text" style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark);">Local SEO scope:</p>
+            <p class="body-text" style="font-size: 0.95rem; margin-bottom: 14px;">For businesses that depend on
+              customers within a particular geographical area, local search visibility can be especially relevant.
+              Someone searching in Trichy may be looking for a nearby provider.</p>
+            <p class="body-text"
+              style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark);">Local SEO
+              scope:</p>
             <ul class="rb-clean-list" style="margin-bottom: 14px;">
               <li>Location-focused keyword research</li>
               <li>Google Business Profile optimisation</li>
-              <li>Consistent business contact and location info</li>
-              <li>Relevant local website content</li>
-              <li>Location and service-page optimisation</li>
-              <li>Local citation &amp; business-listing assessment</li>
+              <li class="seo-service-card__extra-point" hidden>Consistent business contact and location info</li>
+              <li class="seo-service-card__extra-point" hidden>Relevant local website content</li>
+              <li class="seo-service-card__extra-point" hidden>Location and service-page optimisation</li>
+              <li class="seo-service-card__extra-point" hidden>Local citation &amp; business-listing assessment</li>
             </ul>
-            <p class="body-text" style="font-size: 0.85rem; color: var(--text-muted);">For businesses targeting Tiruchirappalli, content should reflect actual services and locations. Adding Trichy to every heading is no substitute for genuine relevance.</p>
+            <button class="seo-service-card__more-toggle" type="button" aria-expanded="false"
+              aria-controls="seo-service-more-4"><span>Read more</span><b aria-hidden="true">+</b></button>
+            <p class="body-text seo-service-card__more" id="seo-service-more-4" hidden
+              style="font-size: 0.85rem; color: var(--text-muted);">For businesses targeting Tiruchirappalli, content
+              should reflect actual services and locations. Adding Trichy to every heading is no substitute for genuine
+              relevance.</p>
           </div>
 
           <div class="rb-clean-card reveal">
             <div class="rb-clean-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
             </div>
             <h3 class="rb-clean-card-title">E-Commerce SEO – Discoverability</h3>
-            <p class="body-text" style="font-size: 0.95rem; margin-bottom: 14px;">Online stores need an SEO strategy that considers how customers discover and compare products. E-commerce SEO focuses on making category, product and shopping pages easier to find.</p>
-            <p class="body-text" style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark);">Optimisation covers:</p>
+            <p class="body-text" style="font-size: 0.95rem; margin-bottom: 14px;">Online stores need an SEO strategy
+              that considers how customers discover and compare products. E-commerce SEO focuses on making category,
+              product and shopping pages easier to find.</p>
+            <p class="body-text"
+              style="font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; color: var(--text-dark);">Optimisation
+              covers:</p>
             <ul class="rb-clean-list" style="margin-bottom: 14px;">
               <li>Product and category page content</li>
               <li>Commercial search keyword alignment</li>
-              <li>Product titles and descriptions</li>
-              <li>Category navigation and internal linking</li>
-              <li>Duplicate and filtered URL management</li>
-              <li>Mobile shopping experience</li>
+              <li class="seo-service-card__extra-point" hidden>Product titles and descriptions</li>
+              <li class="seo-service-card__extra-point" hidden>Category navigation and internal linking</li>
+              <li class="seo-service-card__extra-point" hidden>Duplicate and filtered URL management</li>
+              <li class="seo-service-card__extra-point" hidden>Mobile shopping experience</li>
             </ul>
-            <p class="body-text" style="font-size: 0.85rem; color: var(--text-muted);">A good e-commerce SEO structure helps search engines understand product categories while allowing shoppers to navigate easily.</p>
+            <button class="seo-service-card__more-toggle" type="button" aria-expanded="false"
+              aria-controls="seo-service-more-5"><span>Read more</span><b aria-hidden="true">+</b></button>
+            <p class="body-text seo-service-card__more" id="seo-service-more-5" hidden
+              style="font-size: 0.85rem; color: var(--text-muted);">A good e-commerce SEO structure helps search engines
+              understand product categories while allowing shoppers to navigate easily.</p>
           </div>
         </div>
       </div>
@@ -392,16 +469,24 @@
       <div class="container">
         <div class="section-header center reveal" style="margin-bottom: 48px;">
           <span class="label-text">Strategic Clarity</span>
-          <h2 class="h2">Your Website Needs an SEO Strategy Based on <span class="text-primary-color">What Is Actually Holding It Back</span></h2>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto 12px;">Two businesses in the same industry may need completely different SEO priorities.</p>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto 12px;">One website may have valuable content but serious indexing problems. Another may be technically sound but have service pages that do not match what potential customers are searching for.</p>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto;">Before deciding which SEO activities matter, the website and its search opportunities need to be understood. Important areas to evaluate include:</p>
+          <h2 class="h2">Your Website Needs an SEO Strategy Based on <span class="text-primary-color">What Is Actually
+              Holding It Back</span></h2>
+          <p class="body-text" style="max-width: 800px; margin: 0 auto 12px;">Two businesses in the same industry may
+            need completely different SEO priorities.</p>
+          <p class="body-text" style="max-width: 800px; margin: 0 auto 12px;">One website may have valuable content but
+            serious indexing problems. Another may be technically sound but have service pages that do not match what
+            potential customers are searching for.</p>
+          <p class="body-text" style="max-width: 800px; margin: 0 auto;">Before deciding which SEO activities matter,
+            the website and its search opportunities need to be understood. Important areas to evaluate include:</p>
         </div>
 
         <div class="rb-clean-grid-3">
           <div class="rb-clean-card reveal">
             <div class="rb-clean-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
             </div>
             <h3 class="rb-clean-card-title">Search relevance</h3>
             <p class="body-text">Are your pages targeting queries that match your actual products and services?</p>
@@ -409,7 +494,12 @@
 
           <div class="rb-clean-card reveal">
             <div class="rb-clean-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              </svg>
             </div>
             <h3 class="rb-clean-card-title">Technical accessibility</h3>
             <p class="body-text">Can search engines discover, crawl and understand your important pages?</p>
@@ -417,7 +507,12 @@
 
           <div class="rb-clean-card reveal">
             <div class="rb-clean-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
             </div>
             <h3 class="rb-clean-card-title">Content quality</h3>
             <p class="body-text">Does each page provide useful information that satisfies its intended search?</p>
@@ -425,7 +520,11 @@
 
           <div class="rb-clean-card reveal">
             <div class="rb-clean-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
             </div>
             <h3 class="rb-clean-card-title">Website structure</h3>
             <p class="body-text">Are related pages connected through understandable navigation and internal links?</p>
@@ -433,7 +532,10 @@
 
           <div class="rb-clean-card reveal">
             <div class="rb-clean-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
             </div>
             <h3 class="rb-clean-card-title">Local relevance</h3>
             <p class="body-text">Can customers in your target locations identify your business and its services?</p>
@@ -441,15 +543,22 @@
 
           <div class="rb-clean-card reveal">
             <div class="rb-clean-card-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
             </div>
             <h3 class="rb-clean-card-title">Business outcomes</h3>
-            <p class="body-text">Are organic visitors taking meaningful actions such as contacting your business or enquiring about your services?</p>
+            <p class="body-text">Are organic visitors taking meaningful actions such as contacting your business or
+              enquiring about your services?</p>
           </div>
         </div>
 
-        <div class="reveal" style="text-align: center; margin-top: 36px; padding: 24px; background: var(--bg-surface-alt); border-radius: var(--radius-md); max-width: 860px; margin-left: auto; margin-right: auto;">
-          <p class="body-text" style="font-weight: 500; color: var(--text-dark); margin: 0;">The purpose of SEO is not simply to increase the number of keywords appearing in search reports. It is to improve the relevance and accessibility of your website for the searches that matter to your business.</p>
+        <div class="reveal"
+          style="text-align: center; margin-top: 36px; padding: 24px; background: var(--bg-surface-alt); border-radius: var(--radius-md); max-width: 860px; margin-left: auto; margin-right: auto;">
+          <p class="body-text" style="font-weight: 500; color: var(--text-dark); margin: 0;">The purpose of SEO is not
+            simply to increase the number of keywords appearing in search reports. It is to improve the relevance and
+            accessibility of your website for the searches that matter to your business.</p>
         </div>
       </div>
     </section>
@@ -459,30 +568,60 @@
       <div class="container">
         <div class="section-header center reveal" style="margin-bottom: 48px;">
           <span class="label-text">Business Alignment</span>
-          <h2 class="h2">SEO Priorities Are Different for <span class="text-primary-color">Every Business Model</span></h2>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto;">The strategy should reflect the way your business attracts and serves customers.</p>
+          <h2 class="h2">SEO Priorities Are Different for <br><span class="text-primary-color">Every Business
+              Model</span>
+          </h2>
+          <p class="body-text" style="max-width: 800px; margin: 0 auto;">The strategy should reflect the way your
+            business attracts and serves customers.</p>
         </div>
 
-        <div class="rb-clean-grid-4">
-          <div class="rb-clean-card reveal">
-            <h3 class="rb-clean-card-title">Local service businesses</h3>
-            <p class="body-text">A clinic, consultancy, repair service or other local business may need to focus on service-related searches, relevant location information, useful service pages and local search visibility.</p>
-          </div>
+        <div class="seo-models-bento">
+          <article class="seo-model-card seo-model-card--local reveal">
+            <div class="seo-model-card__copy">
+              <h3 class="rb-clean-card-title">Local service businesses</h3>
+              <p class="body-text">A clinic, consultancy, repair service or other local business may need to focus on
+                service-related searches, relevant location information, useful service pages and local search
+                visibility.
+              </p>
+            </div>
+            <div class="seo-model-card__media"><img src="assets/img/seo-meenakshi.png"
+                alt="Local healthcare business website" loading="lazy" width="1024" height="1024"></div>
+          </article>
 
-          <div class="rb-clean-card reveal">
-            <h3 class="rb-clean-card-title">E-commerce businesses</h3>
-            <p class="body-text">An online store needs to make its products and categories discoverable through relevant searches while maintaining a clear website structure and shopping experience.</p>
-          </div>
+          <article class="seo-model-card seo-model-card--commerce reveal">
+            <div class="seo-model-card__copy">
+              <h3 class="rb-clean-card-title">E-commerce businesses</h3>
+              <p class="body-text">An online store needs to make its products and categories discoverable through
+                relevant
+                searches while maintaining a clear website structure and shopping experience.</p>
+            </div>
+            <div class="seo-model-card__media"><img src="assets/img/seo-fitkits.png"
+                alt="E-commerce storefront with product categories" loading="lazy" width="1024" height="1024"></div>
+          </article>
 
-          <div class="rb-clean-card reveal">
-            <h3 class="rb-clean-card-title">B2B and industrial businesses</h3>
-            <p class="body-text">A business selling to other organisations may need informative service pages, industry-specific content and detailed explanations that help decision-makers evaluate its offerings.</p>
-          </div>
+          <article class="seo-model-card seo-model-card--b2b reveal">
+            <div class="seo-model-card__copy">
+              <h3 class="rb-clean-card-title">B2B and industrial businesses</h3>
+              <p class="body-text">A business selling to other organisations may need informative service pages,
+                industry-specific content and detailed explanations that help decision-makers evaluate its offerings.
+              </p>
+            </div>
+            <div class="seo-model-card__media"><img src="assets/img/video-production/vp_Corporate_brand_flim.png"
+                alt="Business leader presenting company expertise" loading="lazy" width="1080" height="1350"></div>
+          </article>
 
-          <div class="rb-clean-card reveal">
-            <h3 class="rb-clean-card-title">Companies serving wider markets</h3>
-            <p class="body-text">Businesses targeting customers beyond Trichy should avoid limiting their entire SEO strategy to city-based keywords. Their pages should reflect the broader markets and services they actually serve.</p>
-          </div>
+          <article class="seo-model-card seo-model-card--markets reveal">
+            <div class="seo-model-card__copy">
+              <h3 class="rb-clean-card-title">Companies serving wider markets</h3>
+              <p class="body-text">Businesses targeting customers beyond Trichy should avoid limiting their entire SEO
+                strategy to city-based keywords. Their pages should reflect the broader markets and services they
+                actually
+                serve.</p>
+            </div>
+            <div class="seo-model-card__media"><img src="assets/img/services/dm.jpg"
+                alt="Connected digital marketing channels and business growth" loading="lazy" width="1456" height="720">
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -698,85 +837,99 @@
     <!-- ══════════════════════════════════════════════════════════
          FAQ SECTION
     ══════════════════════════════════════════════════════════ -->
-    
+
     <!-- Section: How to Identify the Right SEO Priorities -->
     <section class="rb-clean-section" style="background: var(--bg-white);" id="seo-priorities-roadmap">
       <div class="container">
         <div class="section-header center reveal" style="margin-bottom: 48px;">
           <span class="label-text">Structured 5-Stage Methodology</span>
           <h2 class="h2">How to Identify the <span class="text-primary-color">Right SEO Priorities</span></h2>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto 12px;">SEO work should address the most relevant problems rather than follow an identical checklist for every website.</p>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto;">A practical evaluation should consider five areas:</p>
+          <p class="body-text" style="max-width: 800px; margin: 0 auto 12px;">SEO work should address the most relevant
+            problems rather than follow an identical checklist for every website. A practical evaluation should consider
+            five areas:</p>
         </div>
 
-        <div class="rb-clean-steps">
-          <div class="rb-clean-step reveal">
-            <div class="rb-clean-step-num">1</div>
-            <div>
-              <h3 class="rb-clean-card-title" style="margin-bottom: 6px;">Understand the website</h3>
-              <p class="body-text">Identify the important pages, existing content, technical limitations and business requirements.</p>
+        <div class="seo-priority-bento">
+          <article class="seo-priority-card reveal">
+            <span class="seo-priority-card__number">01</span>
+            <div class="seo-priority-card__body">
+              <h3>Understand the website</h3>
+              <p>Identify the important pages, existing content, technical limitations and business requirements.</p>
             </div>
-          </div>
+          </article>
 
-          <div class="rb-clean-step reveal">
-            <div class="rb-clean-step-num">2</div>
-            <div>
-              <h3 class="rb-clean-card-title" style="margin-bottom: 6px;">Understand customer searches</h3>
-              <p class="body-text">Research relevant queries and separate informational searches from commercial and transactional searches.</p>
+          <article class="seo-priority-card reveal">
+            <span class="seo-priority-card__number">02</span>
+            <div class="seo-priority-card__body">
+              <h3>Understand customer searches</h3>
+              <p>Research relevant queries and separate informational searches from commercial and transactional
+                searches.</p>
             </div>
-          </div>
+          </article>
 
-          <div class="rb-clean-step reveal">
-            <div class="rb-clean-step-num">3</div>
-            <div>
-              <h3 class="rb-clean-card-title" style="margin-bottom: 6px;">Identify page-level opportunities</h3>
-              <p class="body-text">Determine which existing pages should target particular search topics. Avoid creating multiple pages with substantially the same purpose.</p>
+          <article class="seo-priority-card reveal">
+            <span class="seo-priority-card__number">03</span>
+            <div class="seo-priority-card__body">
+              <h3>Identify page-level opportunities</h3>
+              <p>Determine which existing pages should target particular search topics. Avoid creating multiple pages
+                with substantially the same purpose.</p>
             </div>
-          </div>
+          </article>
 
-          <div class="rb-clean-step reveal">
-            <div class="rb-clean-step-num">4</div>
-            <div>
-              <h3 class="rb-clean-card-title" style="margin-bottom: 6px;">Prioritise improvements</h3>
-              <p class="body-text">Distinguish between technical corrections, content improvements and new opportunities. Recommendations should reflect their relevance and implementation requirements.</p>
+          <article class="seo-priority-card reveal">
+            <span class="seo-priority-card__number">04</span>
+            <div class="seo-priority-card__body">
+              <h3>Prioritise improvements</h3>
+              <p>Distinguish between technical corrections, content improvements and new opportunities. Recommendations
+                should reflect their relevance and implementation requirements.</p>
             </div>
-          </div>
+          </article>
 
-          <div class="rb-clean-step reveal">
-            <div class="rb-clean-step-num">5</div>
-            <div>
-              <h3 class="rb-clean-card-title" style="margin-bottom: 6px;">Evaluate changes</h3>
-              <p class="body-text">Review organic search visibility, important landing pages, visitor behaviour and meaningful enquiry actions over time.</p>
+          <article class="seo-priority-card reveal">
+            <span class="seo-priority-card__number">05</span>
+            <div class="seo-priority-card__body">
+              <h3>Evaluate changes</h3>
+              <p>Review organic search visibility, important landing pages, visitor behaviour and meaningful enquiry
+                actions over time.</p>
             </div>
-          </div>
-        </div>
+          </article>
 
-        <div class="reveal" style="text-align: center; margin-top: 36px; padding: 20px; background: var(--bg-surface-alt); border-radius: var(--radius-md); max-width: 800px; margin-left: auto; margin-right: auto;">
-          <p class="body-text" style="font-weight: 500; color: var(--text-dark); margin: 0;">This gives the SEO strategy a clearer relationship with actual website improvements instead of treating rankings as the only measure of progress.</p>
+          <article class="seo-priority-takeaway reveal">
+            <span class="seo-priority-takeaway__mark" aria-hidden="true">↗</span>
+            <p>This gives the SEO strategy a clearer relationship with actual website improvements instead of treating
+              rankings as the only measure of progress.</p>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- Section: What Should You Expect From an SEO Engagement? -->
-    <section class="rb-clean-section" style="background: var(--bg-light);" id="seo-engagement-expectations">
+    <section class="rb-clean-section seo-engagement" id="seo-engagement-expectations">
       <div class="container">
-        <div class="section-header center reveal" style="margin-bottom: 48px;">
-          <span class="label-text">Collaboration &amp; Accountability</span>
-          <h2 class="h2">What Should You Expect From an <span class="text-primary-color">SEO Engagement?</span></h2>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto;">Before selecting an SEO agency, businesses should understand what the engagement involves.</p>
-        </div>
+        <div class="seo-engagement__layout">
+          <div class="seo-engagement__feature reveal">
+            <div class="seo-engagement__feature-copy">
+              <span class="label-text">Collaboration &amp; Accountability</span>
+              <h2 class="h2">What Should You Expect From an <span>SEO Engagement?</span></h2>
+              <p class="body-text">Before selecting an SEO agency, businesses should understand what the engagement
+                involves.</p>
+            </div>
+          </div>
 
-        <div class="reveal" style="max-width: 860px; margin: 0 auto; padding: 32px; background: var(--bg-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
-          <p class="body-text" style="margin-bottom: 14px;">SEO is not an immediate, one-time fix. Search engines update their algorithms, competitors improve their websites, and search behaviour changes over time.</p>
-          <p class="body-text" style="margin-bottom: 14px;">A responsible SEO engagement involves:</p>
-          <ul class="rb-clean-list" style="margin-bottom: 20px;">
-            <li>Clear evaluation of current website performance and technical health</li>
-            <li>Prioritised recommendations rather than generic checklists</li>
-            <li>Transparent communication about what changes are needed and why</li>
-            <li>Practical collaboration with your development or content team to implement corrections</li>
-            <li>Regular performance reviews focused on meaningful business metrics</li>
-          </ul>
-          <p class="body-text" style="font-weight: 500; color: var(--text-dark); margin: 0;">Clear responsibilities make the engagement easier to evaluate.</p>
+          <div class="seo-engagement__content reveal delay-1">
+            <p class="body-text">SEO is not an immediate, one-time fix. Search engines update their algorithms,
+              competitors improve their websites, and search behaviour changes over time.</p>
+            <p class="body-text">A responsible SEO engagement involves:</p>
+            <ul class="rb-clean-list">
+              <li>Clear evaluation of current website performance and technical health</li>
+              <li>Prioritised recommendations rather than generic checklists</li>
+              <li>Transparent communication about what changes are needed and why</li>
+              <li>Practical collaboration with your development or content team to implement corrections</li>
+              <li>Regular performance reviews focused on meaningful business metrics</li>
+            </ul>
+            <p class="body-text seo-engagement__closing">Clear responsibilities make the engagement easier to evaluate.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -784,75 +937,161 @@
     <!-- Section: Measure SEO Through Meaningful Website Performance -->
     <section class="rb-clean-section" style="background: var(--bg-white);" id="seo-measurement">
       <div class="container">
-        <div class="section-header center reveal" style="margin-bottom: 48px;">
-          <span class="label-text">Performance Metrics</span>
-          <h2 class="h2">Measure SEO Through <span class="text-primary-color">Meaningful Website Performance</span></h2>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto 12px;">Keyword positions are useful, but they do not tell the entire story of an SEO campaign.</p>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto;">The performance indicators should reflect the original objectives.</p>
+        <div class="seo-metrics-panel reveal">
+          <div class="seo-metrics-visual" aria-hidden="true">
+            <div class="seo-metrics-phone">
+              <div class="seo-metrics-phone__status"><span>9:41</span><span>▮▮▮ &nbsp; ▰</span></div>
+              <div class="seo-metrics-phone__island"></div>
+              <div class="seo-metrics-phone__brand">RiverBird<span>↗</span></div>
+              <p class="seo-metrics-phone__eyebrow">SEARCH OVERVIEW</p>
+              <h3>Organic performance</h3>
+              <div class="seo-metrics-phone__summary"><span>Search visibility</span><strong>Reach.
+                  Engage.<br>Understand.</strong><span class="seo-metrics-phone__tag">Performance insights ↗</span>
+              </div>
+              <div class="seo-metrics-phone__bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="seo-metrics-phone__row"><span>Organic visits</span><b>↗</b></div>
+              <div class="seo-metrics-phone__row"><span>Website engagement</span><b>↗</b></div>
+              <div class="seo-metrics-phone__row"><span>Enquiries</span><b>↗</b></div>
+            </div>
+            <div class="seo-metrics-chart">
+              <div class="seo-metrics-chart__title"><span>Search performance</span><span>↗</span></div>
+              <svg viewBox="0 0 300 120" fill="none">
+                <defs>
+                  <linearGradient id="seo-metrics-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop stop-color="#ff5d2d" stop-opacity=".23" />
+                    <stop offset="1" stop-color="#ff5d2d" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <path d="M0 30H300M0 65H300M0 100H300" stroke="#eeedf0" />
+                <path d="M0 100 35 89 65 94 100 64 135 76 172 42 205 51 245 24 280 32 300 12V120H0Z"
+                  fill="url(#seo-metrics-fill)" />
+                <path d="m0 100 35-11 30 5 35-30 35 12 37-34 33 9 40-27 35 8 20-20" stroke="#ff5d2d" stroke-width="3"
+                  stroke-linejoin="round" stroke-linecap="round" />
+              </svg>
+              <div class="seo-metrics-chart__legend"><i></i> Organic search <span>Illustrative view</span></div>
+            </div>
+          </div>
+          <div class="seo-metrics-copy">
+            <div class="section-header">
+              <span class="label-text">Performance Metrics</span>
+              <h2 class="h2">Measure SEO Through <span class="text-primary-color">Meaningful Website Performance</span>
+              </h2>
+              <p class="body-text" style="max-width: 800px; margin: 0 auto 12px;">Keyword positions are useful, but they
+                do
+                not tell the entire story of an SEO campaign.</p>
+              <p class="body-text" style="max-width: 800px; margin: 0 auto;">The performance indicators should reflect
+                the
+                original objectives.</p>
+            </div>
+
+            <div class="rb-clean-table-wrap seo-metrics-table">
+              <table class="rb-clean-table">
+                <thead>
+                  <tr>
+                    <th style="width: 35%;">Performance area</th>
+                    <th style="width: 65%;">What to evaluate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Search visibility</strong></td>
+                    <td>Impressions and relevant search queries</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Organic visits</strong></td>
+                    <td>Clicks and organic landing-page traffic</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Search-result performance</strong></td>
+                    <td>Click-through rate and average position</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Website engagement</strong></td>
+                    <td>Relevant landing-page interactions</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Enquiries</strong></td>
+                    <td>Contact forms, calls and other attributable leads</td>
+                  </tr>
+                  <tr>
+                    <td><strong>E-commerce performance</strong></td>
+                    <td>Organic transactions and revenue where tracking is available</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+          </div>
         </div>
 
-        <div class="rb-clean-table-wrap reveal" style="margin-bottom: 32px;">
-          <table class="rb-clean-table">
-            <thead>
-              <tr>
-                <th style="width: 35%;">Performance area</th>
-                <th style="width: 65%;">What to evaluate</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Search visibility</strong></td>
-                <td>Impressions and relevant search queries</td>
-              </tr>
-              <tr>
-                <td><strong>Organic visits</strong></td>
-                <td>Clicks and organic landing-page traffic</td>
-              </tr>
-              <tr>
-                <td><strong>Search-result performance</strong></td>
-                <td>Click-through rate and average position</td>
-              </tr>
-              <tr>
-                <td><strong>Website engagement</strong></td>
-                <td>Relevant landing-page interactions</td>
-              </tr>
-              <tr>
-                <td><strong>Enquiries</strong></td>
-                <td>Contact forms, calls and other attributable leads</td>
-              </tr>
-              <tr>
-                <td><strong>E-commerce performance</strong></td>
-                <td>Organic transactions and revenue where tracking is available</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="reveal" style="max-width: 860px; margin: 0 auto; padding: 24px; background: var(--bg-surface-alt); border-radius: var(--radius-md);">
-          <p class="body-text" style="margin-bottom: 12px;">For example, a business may receive visitors through informational blog searches without generating many commercial enquiries. That does not necessarily mean the content is unsuccessful. However, the business should distinguish informational traffic from visitors reaching important service and product pages.</p>
-          <p class="body-text" style="margin-bottom: 12px;">Performance assessment should also consider changes made, the reporting period and the availability of reliable analytics and conversion tracking.</p>
-          <p class="body-text" style="font-weight: 500; color: var(--text-dark); margin: 0;">SEO cannot guarantee a particular ranking, traffic increase or revenue result.</p>
-        </div>
       </div>
     </section>
 
     <!-- Section: Why SEO Should Be Connected to Your Wider Digital Marketing Strategy -->
-    <section class="rb-clean-section" style="background: var(--bg-light);" id="seo-wider-strategy">
-      <div class="container">
-        <div class="section-header center reveal" style="margin-bottom: 48px;">
-          <span class="label-text">Holistic Growth</span>
-          <h2 class="h2">Why SEO Should Be Connected to Your <span class="text-primary-color">Wider Digital Marketing Strategy</span></h2>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto 12px;">Organic search is one part of a business's digital presence.</p>
-          <p class="body-text" style="max-width: 800px; margin: 0 auto;">Your SEO strategy should support the pages that communicate your products, services and business value.</p>
+    <section class="seo-orbit-section" id="seo-wider-strategy" aria-label="SEO services connected to digital marketing">
+      <div class="container seo-orbit-section__layout">
+        <div class="seo-orbit-section__copy">
+          <h2>Why SEO Should Be Connected to Your <span class="text-primary-color">Wider Digital Marketing
+              Strategy</span></h2>
+          <p>Organic search is one part of a business's digital presence. Your SEO strategy should support the pages
+            that communicate your products, services and business value. For example, a business may use SEO to improve
+            the discoverability of important service pages while using
+            other marketing channels to introduce its offerings to potential customers.</p>
+          <p>RiverBird provides SEO within its wider digital marketing service offering. Explore our <a
+              href="https://www.riverbird.in/digital-marketing.html">digital marketing services</a> to
+            understand the other marketing channels available to support your business.</p>
+        </div>
+        <div class="seo-orbit" role="img"
+          aria-label="Technical SEO, content strategy, local search and analytics orbiting a central SEO hub">
+          <svg class="seo-orbit__lines" viewBox="0 0 1100 520" fill="none" aria-hidden="true">
+            <path class="seo-orbit__arc seo-orbit__arc--outer" d="M70 455C164 153 354 55 550 55s386 98 480 400" />
+            <path class="seo-orbit__arc seo-orbit__arc--middle" d="M183 455c71-214 206-316 367-316s296 102 367 316" />
+            <path class="seo-orbit__arc seo-orbit__arc--inner" d="M301 455c50-132 135-207 249-207s199 75 249 207" />
+            <path class="seo-orbit__connector" d="M230 195c92 69 189 105 320 105s228-36 320-105" />
+          </svg>
+
+          <div class="seo-orbit__core" aria-hidden="true">
+            <span>SEO</span>
+            <svg viewBox="0 0 56 56" fill="none">
+              <circle cx="24" cy="24" r="13" stroke="currentColor" stroke-width="4" />
+              <path d="m34 34 12 12" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+              <path d="M18 25h12M24 19v12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <div class="seo-orbit__tool seo-orbit__tool--search" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5" />
+            </svg>
+          </div>
+          <div class="seo-orbit__tool seo-orbit__tool--content" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 3.5h7l4 4V20H7z" />
+              <path d="M14 3.5v5h5M10 13h5M10 16.5h5" />
+            </svg>
+          </div>
+          <div class="seo-orbit__tool seo-orbit__tool--local" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" />
+              <circle cx="12" cy="10" r="2.3" />
+            </svg>
+          </div>
+          <div class="seo-orbit__tool seo-orbit__tool--analytics" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 19V5M4 19h17M8 15l4-4 3 2 5-6" />
+              <path d="M16 7h4v4" />
+            </svg>
+          </div>
+
+          <span class="seo-orbit__pill seo-orbit__pill--technical">Technical SEO</span>
+          <span class="seo-orbit__pill seo-orbit__pill--content">Content strategy</span>
+          <span class="seo-orbit__pill seo-orbit__pill--local">Local search</span>
+          <span class="seo-orbit__pill seo-orbit__pill--analytics">Performance analytics</span>
+          <span class="seo-orbit__pill seo-orbit__pill--intent">Search intent</span>
+          <span class="seo-orbit__pill seo-orbit__pill--pages">Service pages</span>
         </div>
 
-        <div class="reveal" style="text-align: center; max-width: 860px; margin: 0 auto; padding: 32px; background: var(--bg-white); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm);">
-          <p class="body-text" style="margin-bottom: 16px;">For example, a business may use SEO to improve the discoverability of important service pages while using other marketing channels to introduce its offerings to potential customers.</p>
-          <p class="body-text" style="margin-bottom: 24px;">RiverBird provides SEO within its wider digital marketing service offering.</p>
-          <a href="digital-marketing.html" class="btn btn--primary magnetic-btn">
-            Explore Digital Marketing Services &rarr;
-          </a>
-        </div>
       </div>
     </section>
 
@@ -860,58 +1099,92 @@
       <div class="container">
         <div class="section-header center">
           <span class="label-text">Frequently Asked Questions</span>
-          <h2 class="h2">Frequently Asked Questions About <span class="text-primary-color">SEO Services</span></h2>
-          <p class="body-text">Common questions from businesses in Trichy looking to improve their search visibility.</p>
+          <h2 class="h2">Frequently Asked Questions About <br><span class="text-primary-color">SEO Services</span></h2>
+          <p class="body-text">Common questions from businesses in Trichy looking to improve their search visibility.
+          </p>
         </div>
 
         <div class="faq-list">
           <div class="faq-item reveal">
             <button class="faq-question" type="button" aria-expanded="false">
               <span>1. What do SEO services in Trichy include?</span>
-              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg></span>
             </button>
             <div class="faq-answer">
-              <p class="body-text">SEO services can include technical website optimisation, keyword research, on-page improvements, content strategy, local search optimisation and e-commerce SEO. The exact scope depends on the website, business objectives and target audience. A suitable SEO plan should identify the areas that need attention rather than applying the same activities to every business.</p>
+              <p class="body-text">SEO services can include technical website optimisation, keyword research, on-page
+                improvements, content strategy, local search optimisation and e-commerce SEO. The exact scope depends on
+                the website, business objectives and target audience. A suitable SEO plan should identify the areas that
+                need attention rather than applying the same activities to every business.</p>
             </div>
           </div>
 
           <div class="faq-item reveal delay-1">
             <button class="faq-question" type="button" aria-expanded="false">
               <span>2. How long does SEO take to show results?</span>
-              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg></span>
             </button>
             <div class="faq-answer">
-              <p class="body-text">SEO does not have a fixed completion or ranking timeline. Results depend on the website's existing technical condition, competition, content quality, website authority and the speed at which recommended changes are implemented. Some technical improvements may be addressed quickly, while changes in organic search performance generally require observation over time. No responsible agency can guarantee an identical timeline for every website.</p>
+              <p class="body-text">SEO does not have a fixed completion or ranking timeline. Results depend on the
+                website's existing technical condition, competition, content quality, website authority and the speed at
+                which recommended changes are implemented. Some technical improvements may be addressed quickly, while
+                changes in organic search performance generally require observation over time. No responsible agency can
+                guarantee an identical timeline for every website.</p>
             </div>
           </div>
 
           <div class="faq-item reveal delay-2">
             <button class="faq-question" type="button" aria-expanded="false">
               <span>3. What is technical SEO, and why does it matter?</span>
-              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg></span>
             </button>
             <div class="faq-answer">
-              <p class="body-text">Technical SEO focuses on website elements that affect crawling, indexing and search-engine accessibility. It can include XML sitemaps, robots.txt, canonical tags, redirects, website architecture, mobile usability and page performance. If important pages cannot be properly discovered or interpreted, improving their content alone may not address the underlying problem.</p>
+              <p class="body-text">Technical SEO focuses on website elements that affect crawling, indexing and
+                search-engine accessibility. It can include XML sitemaps, robots.txt, canonical tags, redirects, website
+                architecture, mobile usability and page performance. If important pages cannot be properly discovered or
+                interpreted, improving their content alone may not address the underlying problem.</p>
             </div>
           </div>
 
           <div class="faq-item reveal delay-3">
             <button class="faq-question" type="button" aria-expanded="false">
               <span>4. Does local SEO help small businesses in Trichy?</span>
-              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg></span>
             </button>
             <div class="faq-answer">
-              <p class="body-text">Local SEO can help businesses improve their visibility for geographically relevant searches. It is particularly relevant to companies serving customers within specific areas. Work may involve Google Business Profile optimisation, accurate business information, relevant location content and local search intent. The strategy should reflect the genuine service locations rather than create unnecessary location pages.</p>
+              <p class="body-text">Local SEO can help businesses improve their visibility for geographically relevant
+                searches. It is particularly relevant to companies serving customers within specific areas. Work may
+                involve Google Business Profile optimisation, accurate business information, relevant location content
+                and local search intent. The strategy should reflect the genuine service locations rather than create
+                unnecessary location pages.</p>
             </div>
           </div>
 
           <div class="faq-item reveal delay-4">
             <button class="faq-question" type="button" aria-expanded="false">
               <span>5. How can I measure whether an SEO campaign is working?</span>
-              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
+              <span class="faq-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg></span>
             </button>
             <div class="faq-answer">
-              <p class="body-text">SEO performance can be evaluated through search impressions, organic clicks, relevant landing-page traffic, keyword visibility and meaningful customer actions. Businesses should also monitor enquiries, calls or online transactions when reliable conversion tracking is available. A useful report distinguishes between search visibility, website visits and actual business outcomes rather than presenting keyword positions alone.</p>
+              <p class="body-text">SEO performance can be evaluated through search impressions, organic clicks, relevant
+                landing-page traffic, keyword visibility and meaningful customer actions. Businesses should also monitor
+                enquiries, calls or online transactions when reliable conversion tracking is available. A useful report
+                distinguishes between search visibility, website visits and actual business outcomes rather than
+                presenting keyword positions alone.</p>
             </div>
           </div>
         </div>
@@ -931,13 +1204,20 @@
               <span class="text-primary-color">Requirements With RiverBird</span>
             </h2>
             <p class="cta-card-desc">
-              Improving organic search visibility starts with understanding your existing website and the searches your potential customers use. Whether you need to address technical website issues, improve e-commerce page discoverability or develop more relevant search-focused content, the appropriate SEO scope should be based on your actual requirements. RiverBird is based in Tiruchirappalli, Tamil Nadu, and provides digital marketing services to businesses looking to strengthen their online presence. Share your website URL, main services and target audience with our team. We can discuss your SEO requirements and the appropriate next steps.
+              Improving organic search visibility starts with understanding your existing website and the searches your
+              potential customers use. Whether you need to address technical website issues, improve e-commerce page
+              discoverability or develop more relevant search-focused content, the appropriate SEO scope should be based
+              on your actual requirements. RiverBird is based in Tiruchirappalli, Tamil Nadu, and provides digital
+              marketing services to businesses looking to strengthen their online presence. Share your website URL, main
+              services and target audience with our team. We can discuss your SEO requirements and the appropriate next
+              steps.
             </p>
             <div class="cta-card-action" style="display: flex; gap: 16px; flex-wrap: wrap;">
               <a href="contact.html" class="btn btn--marketing-cta magnetic-btn">
                 Discuss Your SEO Requirements &rarr;
               </a>
-              <a href="contact.html" class="btn btn--marketing-cta magnetic-btn" style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4);">
+              <a href="contact.html" class="btn btn--marketing-cta magnetic-btn"
+                style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.4);">
                 Contact RiverBird
               </a>
             </div>
