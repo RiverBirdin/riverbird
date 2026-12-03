@@ -344,6 +344,178 @@ function initInfluencerHeroReadMore() {
   bindHeroReadMoreToggle('.infl-hero__more-toggle', '.infl-hero__more-label', 'infl-hero-intro', 'infl-hero-conclusion');
 }
 
+/** Progressive disclosure for the SEO hero copy. */
+function initLeadInfrastructure() {
+  const section = document.getElementById('lead-solutions');
+  if (!section) return;
+  const panels = section.querySelector('.rb-clean-grid');
+  if (!panels) return;
+  const cards = Array.from(panels.children);
+  const stage = document.createElement('div');
+  stage.className = 'lead-infra-stage';
+  const layout = document.createElement('div');
+  layout.className = 'lead-infra-layout';
+  const tabs = document.createElement('div');
+  tabs.className = 'lead-infra-tabs';
+  tabs.setAttribute('role', 'tablist');
+  tabs.setAttribute('aria-label', 'Lead generation infrastructure');
+  tabs.setAttribute('aria-orientation', 'vertical');
+  panels.before(stage);
+  stage.append(layout);
+  layout.append(tabs, panels);
+  panels.removeAttribute('style');
+  panels.className = 'lead-infra-panels';
+  const labels = ['Landing pages', 'Lead capture forms', 'Resource downloads', 'Email follow-up', 'CRM integrations', 'B2B verification'];
+  let active = 0;
+  let pinned = false;
+  let pending = false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const buttons = cards.map((card, index) => {
+    card.className = 'lead-infra-panel';
+    card.id = `lead-infra-panel-${index}`;
+    card.setAttribute('role', 'tabpanel');
+    card.setAttribute('aria-labelledby', `lead-infra-tab-${index}`);
+    card.tabIndex = 0;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = `lead-infra-tab-${index}`;
+    button.setAttribute('role', 'tab');
+    button.setAttribute('aria-controls', card.id);
+    const number = document.createElement('span');
+    number.textContent = `${String(index + 1).padStart(2, '0')} · ${labels[index]}`;
+    const title = document.createElement('strong');
+    title.textContent = card.querySelector('h3').textContent.replace(/\s+/g, ' ').trim();
+    button.append(number, title);
+    tabs.append(button);
+    button.addEventListener('click', () => select(index, true));
+    button.addEventListener('keydown', event => {
+      let target;
+      if (event.key === 'ArrowDown') target = (index + 1) % cards.length;
+      if (event.key === 'ArrowUp') target = (index + cards.length - 1) % cards.length;
+      if (event.key === 'Home') target = 0;
+      if (event.key === 'End') target = cards.length - 1;
+      if (target === undefined) return;
+      event.preventDefault();
+      buttons[target].focus({ preventScroll: true });
+      select(target, true);
+    });
+    return button;
+  });
+  function select(index, navigate = false) {
+    active = index;
+    panels.scrollTop = 0;
+    cards.forEach((card, i) => { card.hidden = i !== index; });
+    buttons.forEach((button, i) => {
+      button.setAttribute('aria-selected', String(i === index));
+      button.tabIndex = i === index ? 0 : -1;
+    });
+    if (navigate && pinned) {
+      const distance = stage.offsetHeight - layout.offsetHeight;
+      const top = stage.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top: top + distance * index / (cards.length - 1), behavior: 'instant' });
+    }
+  }
+  function measure() {
+    stage.classList.remove('is-pinned');
+    stage.style.height = '';
+    panels.style.minHeight = '';
+    let height = 0;
+    cards.forEach(card => {
+      card.hidden = false;
+      height = Math.max(height, card.offsetHeight);
+      card.hidden = true;
+    });
+    panels.style.minHeight = `${height}px`;
+    select(active);
+    pinned = window.innerWidth > 1000 && window.innerHeight >= 500 && !reducedMotion.matches;
+    if (pinned) {
+      stage.style.setProperty('--infra-height', `${Math.min(layout.offsetHeight, window.innerHeight - 120)}px`);
+      stage.classList.add('is-pinned');
+      stage.style.height = `${layout.offsetHeight + (cards.length - 1) * window.innerHeight * .65}px`;
+    }
+    updateFromScroll();
+  }
+  function updateFromScroll() {
+    if (!pinned) return;
+    const rect = stage.getBoundingClientRect();
+    if (rect.top > 100 || rect.bottom < 100 + layout.offsetHeight) return;
+    const distance = stage.offsetHeight - layout.offsetHeight;
+    const progress = Math.max(0, Math.min(1, (100 - rect.top) / distance));
+    const index = Math.round(progress * (cards.length - 1));
+    if (index !== active) select(index);
+  }
+  window.addEventListener('scroll', () => {
+    if (!pinned || pending) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      updateFromScroll();
+    });
+  }, { passive: true });
+  section.classList.add('lead-infra');
+  select(0);
+  measure();
+  window.addEventListener('resize', measure);
+  reducedMotion.addEventListener('change', measure);
+  if (document.fonts) document.fonts.ready.then(measure);
+}
+
+function initLeadJourneySlider() {
+  const track = document.getElementById('lead-journey-slides');
+  if (!track) return;
+  const section = track.closest('section');
+  const previous = section.querySelector('.lead-journey-prev');
+  const next = section.querySelector('.lead-journey-next');
+  const position = section.querySelector('.lead-journey-position');
+  const cards = Array.from(track.children);
+  const update = () => {
+    const step = cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap);
+    const index = Math.round(track.scrollLeft / step);
+    previous.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
+    position.textContent = `${String(index + 1).padStart(2, '0')} / ${String(cards.length).padStart(2, '0')}`;
+  };
+  const move = (direction) => {
+    const step = cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap);
+    track.scrollBy({ left: direction * step, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
+  previous.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', update, { passive: true });
+  track.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    move(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  window.addEventListener('resize', update);
+  update();
+}
+
+function initSeoHeroReadMore() {
+  bindHeroReadMoreToggle('.seo-hero__more-toggle', '.seo-hero__more-label', 'seo-hero-intro', 'seo-hero-conclusion');
+}
+
+/** Progressive disclosure for the supporting note in each SEO service card. */
+function initSeoServiceReadMore() {
+  document.querySelectorAll('.seo-service-card__more-toggle').forEach((button) => {
+    const content = document.getElementById(button.getAttribute('aria-controls'));
+    const label = button.querySelector('span');
+    const card = button.closest('.rb-clean-card');
+    const extraPoints = card ? card.querySelectorAll('.seo-service-card__extra-point') : [];
+    if (!content || !label) return;
+
+    button.addEventListener('click', () => {
+      const nextState = button.getAttribute('aria-expanded') !== 'true';
+      content.hidden = !nextState;
+      extraPoints.forEach((point) => { point.hidden = !nextState; });
+      card?.classList.toggle('is-expanded', nextState);
+      button.setAttribute('aria-expanded', String(nextState));
+      button.classList.toggle('is-expanded', nextState);
+      label.textContent = nextState ? 'Read less' : 'Read more';
+    });
+  });
+}
+
 /** Progressive disclosure for the Personal Branding service-scope cards. */
 function initPersonalBrandingServiceReadMore() {
   document.querySelectorAll('.pb-service-card__toggle').forEach(button => {
@@ -1834,6 +2006,11 @@ function initAnimations() {
   initSmmHeroVisualHeight();
   initPersonalBrandingHeroReadMore();
   initInfluencerHeroReadMore();
+  initSeoHeroReadMore();
+  initLeadJourneySlider();
+  initLeadInfrastructure();
+  bindHeroReadMoreToggle('.lead-hero__more-toggle', '.lead-hero__more-label', 'lead-hero-intro', 'lead-hero-conclusion');
+  initSeoServiceReadMore();
   initPersonalBrandingServiceReadMore();
   initPersonalBrandingRecognitionScroll();
   initApplicationEcosystem();
@@ -1847,6 +2024,7 @@ function initAnimations() {
 function initCursorGlow() {
   const glow = document.querySelector('.cursor-glow');
   if (!glow) return;
+  if (getComputedStyle(glow).display === 'none') return;
 
   let targetX = -1000, targetY = -1000;
   let currentX = -1000, currentY = -1000;
@@ -2201,6 +2379,7 @@ function initMouseTrail() {
 function initLiquidBackground() {
   const canvas = document.querySelector('.liquid-canvas');
   if (!canvas) return;
+  if (getComputedStyle(canvas).display === 'none') return;
 
   if (isLightPerformancePage()) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
