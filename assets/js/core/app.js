@@ -366,12 +366,45 @@ function initLeadInfrastructure() {
   panels.removeAttribute('style');
   panels.className = 'lead-infra-panels';
   const labels = ['Landing pages', 'Lead capture forms', 'Resource downloads', 'Email follow-up', 'CRM integrations', 'B2B verification'];
+  const illustrations = [
+    ['assets/img/seo-fitkits.png', 'Focused product landing page'],
+    ['assets/img/lead-local-enquiries.svg', 'Structured enquiry form'],
+    ['assets/img/lead-consultancy-brief.svg', 'Project information and resource checklist'],
+    ['assets/img/lead-product-conversation.svg', 'Follow-up conversation with a prospective customer'],
+    ['assets/img/paid-ads-dashboard.png', 'Business dashboard for organising campaign information'],
+    ['assets/img/lead-b2b-network.svg', 'Verified business contacts connected with sales teams']
+  ];
   let active = 0;
   let pinned = false;
   let pending = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const buttons = cards.map((card, index) => {
     card.className = 'lead-infra-panel';
+    const panelHeading = document.createElement('div');
+    panelHeading.className = 'lead-infra-panel__heading';
+    const panelNumber = document.createElement('span');
+    panelNumber.className = 'lead-infra-panel__number';
+    panelNumber.textContent = String(index + 1).padStart(2, '0');
+    panelNumber.setAttribute('aria-hidden', 'true');
+    const heading = card.querySelector('h3');
+    heading.before(panelHeading);
+    panelHeading.append(panelNumber, heading);
+    const introduction = card.querySelector('p');
+    const overview = document.createElement('div');
+    overview.className = 'lead-infra-panel__overview';
+    const visual = document.createElement('div');
+    visual.className = 'lead-infra-panel__visual';
+    const illustration = document.createElement('img');
+    illustration.src = illustrations[index][0];
+    illustration.alt = illustrations[index][1];
+    illustration.width = 640;
+    illustration.height = 280;
+    illustration.loading = 'lazy';
+    illustration.decoding = 'async';
+    visual.append(illustration);
+    introduction.before(overview);
+    overview.append(visual, introduction);
+    card.querySelector('ul').previousElementSibling.classList.add('lead-infra-panel__list-label');
     card.id = `lead-infra-panel-${index}`;
     card.setAttribute('role', 'tabpanel');
     card.setAttribute('aria-labelledby', `lead-infra-tab-${index}`);
@@ -2010,6 +2043,7 @@ function initAnimations() {
   initLeadJourneySlider();
   initLeadInfrastructure();
   bindHeroReadMoreToggle('.lead-hero__more-toggle', '.lead-hero__more-label', 'lead-hero-intro', 'lead-hero-conclusion');
+  bindHeroReadMoreToggle('.paid-ads-hero__more-toggle', '.paid-ads-hero__more-label', 'paid-ads-hero-intro', 'paid-ads-hero-conclusion');
   initSeoServiceReadMore();
   initPersonalBrandingServiceReadMore();
   initPersonalBrandingRecognitionScroll();
