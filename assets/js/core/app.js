@@ -1027,7 +1027,6 @@ function getNavbarHTML() {
   const mktUrl = resolvePath('digital-marketing.html');
   const devUrl = resolvePath('development-solution.html');
   const staffingUrl = resolvePath('staffing-solutions.html');
-  const productUrl = resolvePath('products.html');
   const careersUrl = resolvePath('careers.html');
   const contactUrl = resolvePath('contact.html');
   const blogUrl = resolvePath('blog.html');
@@ -1207,35 +1206,10 @@ function getNavbarHTML() {
                       <span class="dropdown-menu__item-desc">Vetted engineering and UI specialists.</span>
                     </a>
                   </li>
-                  <li>
-                    <a href="${resolvePath('hr-services.html')}" class="dropdown-menu__link">
-                      <span class="dropdown-menu__item-title">HR Solutions</span>
-                      <span class="dropdown-menu__item-desc">High volume operations staffing pools.</span>
-                    </a>
-                  </li>
                 </ul>
               </div>
             </li>
              
-            <li class="nav__item nav__item--has-dropdown">
-              <a href="${productUrl}" class="nav__link" tabindex="0">
-                Product
-                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-              <div class="dropdown-menu">
-                <ul class="dropdown-menu__list">
-                  <li>
-                    <a href="${productUrl}" class="dropdown-menu__link">
-                      <span class="dropdown-menu__item-title">Fashyfi (Quick Commerce)</span>
-                      <span class="dropdown-menu__item-desc">Our ultra-fast quick commerce platform.</span>
-                    </a>
-                  </li>
-                </ul>
-              </div>
-            </li>
- 
             <li class="nav__item">
               <a href="${careersUrl}" class="nav__link">Careers</a>
             </li>
@@ -1318,19 +1292,6 @@ function getNavbarHTML() {
           <div class="mobile-menu__submenu" data-submenu="staffing">
             <a href="${resolvePath('talent-management.html')}" class="mobile-menu__sublink">Talent Management</a>
             <a href="${resolvePath('hire-talent.html')}" class="mobile-menu__sublink">Hire Talents</a>
-            <a href="${resolvePath('hr-services.html')}" class="mobile-menu__sublink">HR Solutions</a>
-          </div>
-        </div>
-
-        <div>
-          <div class="mobile-menu__link mobile-menu__submenu-toggle" data-toggle="product" role="button" tabindex="0">
-            Product
-            <svg width="12" height="8" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-          <div class="mobile-menu__submenu" data-submenu="product">
-            <a href="${productUrl}" class="mobile-menu__sublink">Fashyfi (Quick Commerce)</a>
           </div>
         </div>
 
@@ -1441,7 +1402,6 @@ function getFooterHTML() {
               <ul class="footer__list">
                 <li><a href="${resolvePath('talent-management.html')}" class="footer__link">Talent Management</a></li>
                 <li><a href="${resolvePath('hire-talent.html')}" class="footer__link">Hire Talents</a></li>
-                <li><a href="${resolvePath('hr-services.html')}" class="footer__link">HR Solutions</a></li>
               </ul>
             </div>
           </div>
@@ -2014,6 +1974,85 @@ function initDigitalMarketingTestimonials() {
   wall.dataset.verticalLoop = 'true';
 }
 
+function initBrandMethodTabs() {
+  const root = document.querySelector('#how-we-work .brand-method-tabs');
+  if (!root) return;
+
+  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+  const duration = 8000;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let isVisible = !('IntersectionObserver' in window);
+  let timerId;
+
+  const stopCycle = () => {
+    window.clearTimeout(timerId);
+    tabs.forEach((tab) => tab.classList.remove('is-progressing'));
+  };
+
+  const startCycle = (activeTab) => {
+    stopCycle();
+    if (!isVisible || document.hidden || reduceMotion.matches) return;
+
+    // Restart the border fill when a tab changes, including manual selections.
+    void activeTab.offsetWidth;
+    activeTab.classList.add('is-progressing');
+    timerId = window.setTimeout(() => {
+      const nextIndex = (tabs.indexOf(activeTab) + 1) % tabs.length;
+      activate(tabs[nextIndex]);
+    }, duration);
+  };
+
+  const activate = (nextTab, moveFocus = false) => {
+    tabs.forEach((tab) => {
+      const selected = tab === nextTab;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach((panel) => {
+      panel.hidden = panel.id !== nextTab.getAttribute('aria-controls');
+    });
+    if (moveFocus) nextTab.focus();
+    startCycle(nextTab);
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activate(tab));
+    tab.addEventListener('keydown', (event) => {
+      let nextIndex;
+      if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') nextIndex = 0;
+      else if (event.key === 'End') nextIndex = tabs.length - 1;
+      else return;
+
+      event.preventDefault();
+      activate(tabs[nextIndex], true);
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+      if (isVisible) startCycle(tabs.find((tab) => tab.getAttribute('aria-selected') === 'true'));
+      else stopCycle();
+    }, { threshold: 0.25 });
+    observer.observe(root);
+  } else {
+    startCycle(tabs[0]);
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) stopCycle();
+    else if (isVisible) startCycle(tabs.find((tab) => tab.getAttribute('aria-selected') === 'true'));
+  });
+
+  reduceMotion.addEventListener('change', () => {
+    if (reduceMotion.matches) stopCycle();
+    else if (isVisible) startCycle(tabs.find((tab) => tab.getAttribute('aria-selected') === 'true'));
+  });
+}
+
 function initAnimations() {
   if (!isLightPerformancePage() && shouldRunHeavyEffects()) {
     initCursorGlow();
@@ -2040,6 +2079,10 @@ function initAnimations() {
   initPersonalBrandingHeroReadMore();
   initInfluencerHeroReadMore();
   initSeoHeroReadMore();
+  bindHeroReadMoreToggle('.brand-hero__more-toggle', '.brand-hero__more-label', 'brand-hero-intro', 'brand-hero-conclusion');
+  bindHeroReadMoreToggle('.graphic-hero__more-toggle', '.graphic-hero__more-label', 'graphic-hero-intro', 'graphic-hero-conclusion');
+  bindHeroReadMoreToggle('.dev-hero__more-toggle', '.dev-hero__more-label', 'dev-hero-intro', 'dev-hero-conclusion');
+  initBrandMethodTabs();
   initLeadJourneySlider();
   initLeadInfrastructure();
   bindHeroReadMoreToggle('.lead-hero__more-toggle', '.lead-hero__more-label', 'lead-hero-intro', 'lead-hero-conclusion');
@@ -3567,498 +3610,6 @@ function bindFormSubmit(formId, successMsg, onValidSubmit = null) {
   });
 }
 
-const TECH_DATA = {
-  html5: {
-    name: 'HTML5',
-    category: 'Frontend',
-    description: 'Semantic markup standard for web documents, providing structure, accessibility, and SEO foundations.',
-    experience: 'Expert',
-    usecases: 'Semantic Web, SPA Structure, SEO Schema Markup',
-    related: ['css3', 'javascript'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2L2 5l1.8 14.2L12 22l8.2-2.8L22 5zM17.8 8.8h-7.2l-.3 1.8h7.2l-.5 4.8-5 1.7-5-1.7-.3-2.6h1.8l.2 1.4 3.3 1.1 3.3-1.1.3-2.8H7.3l.7-5.4h10.2z"/></svg>`
-  },
-  css3: {
-    name: 'CSS3',
-    category: 'Frontend',
-    description: 'Advanced responsive presentation sheets, utilizing CSS grid, flexbox, custom variables, and keyframe animations.',
-    experience: 'Expert',
-    usecases: 'User Interface Design, Animations, Responsive Layouts',
-    related: ['html5', 'javascript'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2L2 5l1.8 14.2L12 22l8.2-2.8L22 5zM17.3 9.3h-6.7l-.3 1.8h6.7l-.4 3.7-4.6 1.5-4.6-1.5-.2-1.8h1.8l.1.9 3 1 3-1 .2-2.2H7.6l.5-4.4h9.7z"/></svg>`
-  },
-  javascript: {
-    name: 'JavaScript ES6+',
-    category: 'Frontend',
-    description: 'High-performance scripting language, using modern async/await patterns, ES Modules, and native DOM APIs.',
-    experience: 'Expert',
-    usecases: 'Interactive Logic, State Management, API Communication',
-    related: ['html5', 'css3', 'react', 'typescript'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 3h18v18H3zm13.3 12.3c-.2-1-.8-1.5-1.8-1.5-1.1 0-1.6.6-1.6 1.5 0 .9.5 1.3 1.6 1.8l1 .4c1.6.6 2.5 1.4 2.5 3.1 0 2-1.6 3.2-3.8 3.2-2.2 0-3.6-1.1-3.9-2.9h2c.2 1 .9 1.4 1.8 1.4 1 0 1.6-.4 1.6-1.2 0-.8-.4-1.1-1.4-1.5l-1-.4c-1.6-.6-2.5-1.4-2.5-3.1 0-1.8 1.4-3.1 3.6-3.1 2 0 3.3 1 3.7 2.7zm-6.2-2.1v9h-2v-9z"/></svg>`
-  },
-  react: {
-    name: 'React',
-    category: 'Frontend',
-    description: 'Component-driven UI library for building dynamic, single-page client applications with fast virtual rendering.',
-    experience: 'Expert',
-    usecases: 'SaaS Dashboards, Dynamic Web Applications, Component Systems',
-    related: ['typescript', 'graphql', 'javascript'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(90 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(150 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>`
-  },
-  vue: {
-    name: 'Vue.js',
-    category: 'Frontend',
-    description: 'Progressive, lightweight user interface framework featuring two-way reactive binding and modular composition APIs.',
-    experience: 'Intermediate',
-    usecases: 'Frontends, Interactive Page Sections, SPAs',
-    related: ['javascript', 'typescript'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22 3.5h-3.8L12 13.7 5.8 3.5H2l10 17z"/><path d="M18.2 3.5H15l-3 5-3-5H5.8L12 14z"/></svg>`
-  },
-  typescript: {
-    name: 'TypeScript',
-    category: 'Frontend',
-    description: 'Strictly typed superset of JavaScript, preventing compiler errors and ensuring type safety on large-scale builds.',
-    experience: 'Expert',
-    usecases: 'Enterprise Codebases, Scalable Core Libraries, API Contracts',
-    related: ['javascript', 'react', 'node'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 3h18v18H3zm13.8 9H11.5v9h-2v-9H4.6v-2h12.2zM21 16.5c0-1.8-1.5-3-3.6-3-2.1 0-3.6 1.2-3.6 3v4.5h2V16.5c0-.8.6-1.2 1.6-1.2s1.6.4 1.6 1.2v4.5h2z"/></svg>`
-  },
-  node: {
-    name: 'Node.js',
-    category: 'Backend',
-    description: 'Asynchronous event-driven JavaScript runtime built on Chrome\'s V8 engine, powering scalable network apps.',
-    experience: 'Expert',
-    usecases: 'REST & GraphQL APIs, Microservices, Real-time Servers',
-    related: ['typescript', 'postgresql', 'mongodb', 'redis'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 2L3.5 7v10L12 22l8.5-5V7zm-1.5 15.3l-4.5-2.6v-5.2l4.5 2.6zm6-3.4l-4.5 2.6V11.3l4.5-2.6z"/></svg>`
-  },
-  python: {
-    name: 'Python',
-    category: 'Backend',
-    description: 'High-level general purpose language popular for scripting, automated pipelines, data science, and web APIs.',
-    experience: 'Expert',
-    usecases: 'Data Analysis, Automation Scripts, AI Integrations, APIs',
-    related: ['postgresql', 'mongodb'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2A10 10 0 0 0 2 12c0 2 .5 3.9 1.5 5.5l1.5-1.5A8 8 0 0 1 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8c-2 0-3.9-.7-5.5-2l-1.5 1.5c2 1.6 4.6 2.5 7 2.5a10 10 0 0 0 10-10A10 10 0 0 0 12 2z"/></svg>`
-  },
-  postgresql: {
-    name: 'PostgreSQL',
-    category: 'Backend',
-    description: 'Powerful, open source object-relational database system with strong reliability, SQL compliance, and JSON support.',
-    experience: 'Expert',
-    usecases: 'Relational Data Storage, User Analytics, Structured Inventories',
-    related: ['node', 'python'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="3"/></svg>`
-  },
-  mongodb: {
-    name: 'MongoDB',
-    category: 'Backend',
-    description: 'NoSQL document-oriented database designed for developer agility, flexible BSON schemas, and seamless scaling.',
-    experience: 'Expert',
-    usecases: 'Content Inventories, Document Storage, Flexible Schemas',
-    related: ['node', 'python'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.7 5.3 7 9.3 7 12c0 3 1.3 6 5 10 3.7-4 5-7 5-10 0-2.7-1.7-6.7-5-10z"/></svg>`
-  },
-  redis: {
-    name: 'Redis',
-    category: 'Backend',
-    description: 'In-memory data structure store used as a distributed, ultra-fast cache, session manager, and message broker.',
-    experience: 'Expert',
-    usecases: 'Data Caching, Session Management, Real-time Queueing',
-    related: ['node'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5zm-10 10l10 5 10-5-10-3zm0 5l10 5 10-5-10-3z"/></svg>`
-  },
-  graphql: {
-    name: 'GraphQL',
-    category: 'Backend',
-    description: 'Query language and server runtime for APIs, letting clients request exactly the data they need and nothing more.',
-    experience: 'Expert',
-    usecases: 'Federated APIs, Client Fetching Optimization, High-speed APIs',
-    related: ['react', 'node'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/><polygon points="12 6.5 17.5 10 17.5 14 12 17.5 6.5 14 6.5 10"/></svg>`
-  },
-  aws: {
-    name: 'AWS',
-    category: 'Cloud & DevOps',
-    description: 'Comprehensive global cloud services suite, hosting scalable virtual instances, databases, and serverless compute.',
-    experience: 'Expert',
-    usecases: 'Infrastructure Hosting, Serverless Functions, S3 Storage',
-    related: ['docker', 'kubernetes', 'terraform'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.4 13c0-2-1.3-3-3-3-1.6 0-3 1-3 3s1.4 3 3 3c1.7 0 3-1 3-3zm-6-6.5a8.5 8.5 0 0 0-8.5 8.5c0 4.7 3.8 8.5 8.5 8.5a8.4 8.4 0 0 0 7.8-5.3h-2.2a6.2 6.2 0 1 1-5.6-7.4c2.6 0 4.8 1.6 5.6 3.9h2.2A8.4 8.4 0 0 0 13.4 6.5z"/></svg>`
-  },
-  gcp: {
-    name: 'Google Cloud',
-    category: 'Cloud & DevOps',
-    description: 'Highly secure cloud computing platform popular for container native management, analytical engines, and global scale.',
-    experience: 'Intermediate',
-    usecases: 'Container Clusters, Big Data Compute, Analytics Pipeline',
-    related: ['kubernetes', 'docker'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`
-  },
-  docker: {
-    name: 'Docker',
-    category: 'Cloud & DevOps',
-    description: 'Industry standard OS virtualization platform packaging software services inside isolated, portable container boxes.',
-    experience: 'Expert',
-    usecases: 'Service Containerization, Consistent Dev Environments',
-    related: ['aws', 'kubernetes', 'gcp', 'cicd'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="12" y1="3" x2="12" y2="17"/></svg>`
-  },
-  kubernetes: {
-    name: 'Kubernetes',
-    category: 'Cloud & DevOps',
-    description: 'Open source container orchestration engine automating deployment, cloud scaling, and load-balancing of clusters.',
-    experience: 'Expert',
-    usecases: 'Cluster Management, High Availability APIs, Cloud Scale',
-    related: ['docker', 'aws', 'gcp'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"/></svg>`
-  },
-  cicd: {
-    name: 'CI/CD',
-    category: 'Cloud & DevOps',
-    description: 'Continuous Integration and Deployment pipelines automating unit tests, package builds, and instant cloud releases.',
-    experience: 'Expert',
-    usecases: 'Automated Testing, Production Releases, Code Quality Audits',
-    related: ['docker', 'aws'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12s4.48 10 10 10c2.37 0 4.55-.83 6.27-2.22l-1.42-1.42C15.58 19.34 13.88 20 12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8c0 1.88-.66 3.58-1.76 4.93l1.42 1.42C21.17 16.55 22 14.37 22 12z"/><polyline points="12 8 12 12 15 15"/></svg>`
-  },
-  terraform: {
-    name: 'Terraform',
-    category: 'Cloud & DevOps',
-    description: 'Infrastructure as Code deployment engine creating cloud resources automatically using standard declaration models.',
-    experience: 'Expert',
-    usecases: 'Infrastructure Automation, Multi-cloud Provisioning',
-    related: ['aws'],
-    icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10h10V4H7zM7 20h10v-6H7z"/><rect x="2" y="2" width="20" height="20" rx="2" ry="2"/></svg>`
-  }
-};
-
-function initOrbitalSystem() {
-  const container = document.querySelector('.orbital-system-container');
-  if (!container) return;
-
-  const nodesContainer = container.querySelector('.orbital-nodes-container');
-  const svg = container.querySelector('.orbital-connections-svg');
-  const infoPanel = container.querySelector('.orbital-info-panel');
-  const placeholder = infoPanel.querySelector('.orbital-info-placeholder');
-  const content = infoPanel.querySelector('.orbital-info-content');
-
-  const keys = Object.keys(TECH_DATA);
-  const totalNodes = keys.length;
-
-  // Dimensions and layout variables matching the SVG viewBox (540x540)
-  const center = 270;
-  const radius = 210;
-
-  let currentAngle = 0;
-  let isPaused = false;
-  let selectedNodeKey = null;
-
-  // Build the node elements
-  const nodeElements = keys.map((key, i) => {
-    const data = TECH_DATA[key];
-    const baseAngle = (i * 360) / totalNodes;
-
-    const el = document.createElement('div');
-    el.className = 'orbital-node';
-    el.setAttribute('data-tech', key);
-    el.innerHTML = `
-      <div class="orbital-node-icon">${data.icon}</div>
-      <div class="orbital-node-label">${data.name}</div>
-    `;
-
-    nodesContainer.appendChild(el);
-
-    el.addEventListener('click', () => {
-      if (selectedNodeKey === key) {
-        // Deselect
-        selectedNodeKey = null;
-        placeholder.style.display = 'block';
-        content.style.display = 'none';
-        drawConnections();
-      } else {
-        selectedNodeKey = key;
-        showInfo(key);
-        drawConnections();
-      }
-      updateActiveStates();
-    });
-
-    el.addEventListener('mouseenter', () => {
-      isPaused = true;
-    });
-
-    el.addEventListener('mouseleave', () => {
-      if (!selectedNodeKey) {
-        isPaused = false;
-      }
-    });
-
-    return {
-      el,
-      key,
-      baseAngle: (baseAngle * Math.PI) / 180
-    };
-  });
-
-  // Pause rotation on orbital system hover
-  const sys = container.querySelector('.orbital-system');
-  sys.addEventListener('mouseenter', () => { isPaused = true; });
-  sys.addEventListener('mouseleave', () => { if (!selectedNodeKey) isPaused = false; });
-
-  // Soft click anchor
-  const core = container.querySelector('.orbital-core');
-  core.addEventListener('click', () => {
-    selectedNodeKey = null;
-    isPaused = false;
-    placeholder.style.display = 'block';
-    content.style.display = 'none';
-    updateActiveStates();
-    drawConnections();
-  });
-
-  function updateActiveStates() {
-    nodeElements.forEach(item => {
-      item.el.classList.remove('active', 'related');
-      if (item.key === selectedNodeKey) {
-        item.el.classList.add('active');
-      } else if (selectedNodeKey) {
-        const activeData = TECH_DATA[selectedNodeKey];
-        if (activeData.related.includes(item.key)) {
-          item.el.classList.add('related');
-        }
-      }
-    });
-  }
-
-  function showInfo(key) {
-    const data = TECH_DATA[key];
-    placeholder.style.display = 'none';
-    content.style.display = 'block';
-
-    content.querySelector('.info-title').textContent = data.name;
-    content.querySelector('.info-category').textContent = data.category;
-    content.querySelector('.info-desc').textContent = data.description;
-    content.querySelector('.info-exp').textContent = data.experience;
-    content.querySelector('.info-usecases').textContent = data.usecases;
-
-    const relatedTags = content.querySelector('.info-related-tags');
-    relatedTags.innerHTML = data.related.map(rKey => {
-      const relData = TECH_DATA[rKey];
-      return `<span class="related-tag" data-tech="${rKey}">${relData ? relData.name : rKey}</span>`;
-    }).join('');
-
-    relatedTags.querySelectorAll('.related-tag').forEach(tag => {
-      tag.addEventListener('click', () => {
-        const k = tag.getAttribute('data-tech');
-        selectedNodeKey = k;
-        showInfo(k);
-        drawConnections();
-        updateActiveStates();
-      });
-    });
-  }
-
-  // Draw SVG lines between the selected node and its related nodes
-  function drawConnections() {
-    svg.innerHTML = '';
-    if (!selectedNodeKey) return;
-
-    const activeNode = nodeElements.find(n => n.key === selectedNodeKey);
-    if (!activeNode) return;
-
-    const activeData = TECH_DATA[selectedNodeKey];
-
-    // Core center coords
-    const activeX = center + radius * Math.cos(activeNode.baseAngle + currentAngle);
-    const activeY = center + radius * Math.sin(activeNode.baseAngle + currentAngle);
-
-    // Draw connection to the central core first
-    const coreLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    coreLine.setAttribute('x1', activeX);
-    coreLine.setAttribute('y1', activeY);
-    coreLine.setAttribute('x2', center);
-    coreLine.setAttribute('y2', center);
-    coreLine.setAttribute('class', 'connection-line connection-line-core');
-    svg.appendChild(coreLine);
-
-    // Draw connections to related nodes
-    activeData.related.forEach(relKey => {
-      const relNode = nodeElements.find(n => n.key === relKey);
-      if (!relNode) return;
-
-      const relX = center + radius * Math.cos(relNode.baseAngle + currentAngle);
-      const relY = center + radius * Math.sin(relNode.baseAngle + currentAngle);
-
-      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      line.setAttribute('x1', activeX);
-      line.setAttribute('y1', activeY);
-      line.setAttribute('x2', relX);
-      line.setAttribute('y2', relY);
-      line.setAttribute('class', 'connection-line');
-      svg.appendChild(line);
-    });
-  }
-
-  // Main animation frame loop
-  function tick() {
-    if (!isPaused) {
-      currentAngle += 0.002; // Very slow rotation: ~20-30 seconds per revolution
-
-      // Update node DOM positions
-      nodeElements.forEach(item => {
-        const angle = item.baseAngle + currentAngle;
-        const x = center + radius * Math.cos(angle);
-        const y = center + radius * Math.sin(angle);
-
-        // Express position in percentages of the 540x540 canvas to support scale responsiveness
-        const pctX = (x / 540) * 100;
-        const pctY = (y / 540) * 100;
-
-        item.el.style.left = `${pctX}%`;
-        item.el.style.top = `${pctY}%`;
-      });
-
-      // Update lines dynamically if rotation is moving (usually paused when clicked, but safe to update)
-      if (selectedNodeKey) {
-        drawConnections();
-      }
-    }
-    requestAnimationFrame(tick);
-  }
-
-  // Kick off the loop
-  tick();
-}
-
-/**
- * Client Testimonials for Riverbird.
- */
-
-const testimonials = [
-  {
-    quote: "Riverbird delivered a highly secure, high-performance software system that integrated seamlessly into our manufacturing sites. Their engineering expertise is world-class.",
-    author: "Rajesh Kumar",
-    role: "Chief Technology Officer",
-    company: "Meridian Industries",
-    avatar: "assets/images/avatar_rajesh.jpg"
-  },
-  {
-    quote: "The digital marketing campaigns run by Riverbird transformed our acquisition loops. Their technical SEO audits and paid ads models exceeded our growth metrics.",
-    author: "Priya Sharma",
-    role: "VP of Growth & Marketing",
-    company: "TechVenture Solutions",
-    avatar: "assets/images/avatar_priya.jpg"
-  },
-  {
-    quote: "Sourcing talent is a major bottleneck in our operations. Riverbird's staffing cell deployed pre-vetted engineers who were productive on day one.",
-    author: "Arun Menon",
-    role: "Director of Operations",
-    company: "Coastal Summit Group",
-    avatar: "assets/images/avatar_arun.jpg"
-  }
-];
-
-/**
- * Corporate Case Studies for Riverbird.
- */
-
-const caseStudies = [
-  {
-    id: "fashyfi-launch",
-    title: "Launching Fashyfi â€” E-Commerce Scaling",
-    client: "Fashyfi Inc.",
-    category: "Product Development & Marketing",
-    tagline: "Building and marketing a global social e-commerce solution.",
-    description: "Riverbird engineered Fashyfi from a simple wireframe into a high-performance web platform, followed by a data-driven digital marketing campaign that acquired 100k+ active users within 90 days.",
-    results: [
-      { metric: "100K+", label: "Active Users" },
-      { metric: "185ms", label: "Page Load Speed" },
-      { metric: "4.2x", label: "Marketing ROI" }
-    ],
-    image: "assets/images/case_fashyfi.jpg"
-  },
-  {
-    id: "meridian-erp",
-    title: "Meridian Industrial Systems â€” Enterprise ERP",
-    client: "Meridian Systems",
-    category: "Software Development",
-    tagline: "Modernizing manufacturing workflows for enterprise operations.",
-    description: "We replaced Meridian's legacy manufacturing database with a secure, real-time microservices dashboard, tracking materials, shipping logs, and employee schedules across five factories.",
-    results: [
-      { metric: "35%", label: "Operational Speedup" },
-      { metric: "99.99%", label: "System Uptime" },
-      { metric: "$1.2M", label: "Yearly Savings" }
-    ],
-    image: "assets/images/case_meridian.jpg"
-  },
-  {
-    id: "techventure-staffing",
-    title: "TechVenture Inc. â€” Dedicated Engineering Cell",
-    client: "TechVenture Solutions",
-    category: "Staffing Solutions",
-    tagline: "Deploying a pre-vetted team of 15 senior developers.",
-    description: "TechVenture needed to scale their database team to meet client launch schedules. Riverbird sourced, screened, and deployed 15 senior developers within two weeks, completing the project on schedule.",
-    results: [
-      { metric: "14 Days", label: "Deployment Time" },
-      { metric: "100%", label: "SLA Compliance" },
-      { metric: "15", label: "Senior Engineers Placed" }
-    ],
-    image: "assets/images/case_techventure.jpg"
-  }
-];
-
-/**
- * Open job positions at Riverbird.
- */
-
-const jobListings = [
-  {
-    id: "snr-backend-eng",
-    title: "Senior Backend Engineer (Python/Django)",
-    department: "it",
-    location: "Chennai, India (Hybrid)",
-    type: "Full-Time",
-    experience: "5+ Years",
-    description: "Lead the development of custom enterprise backend solutions, microservice endpoints, and schema design for manufacturing scale operations."
-  },
-  {
-    id: "frontend-dev",
-    title: "Frontend Architect (Vanilla JS/CSS3)",
-    department: "it",
-    location: "Chennai, India (On-Site)",
-    type: "Full-Time",
-    experience: "3+ Years",
-    description: "Build premium, performant, and responsive web pages and digital interfaces with pure vanilla technologies. Focus on Lighthouse scores."
-  },
-  {
-    id: "digital-marketing-lead",
-    title: "Digital Marketing Specialist (Paid Ads)",
-    department: "marketing",
-    location: "Remote (India)",
-    type: "Full-Time",
-    experience: "4+ Years",
-    description: "Design, launch, and optimize paid advertising campaigns, lead generation forms, and ROI dashboards for startup and corporate clients."
-  },
-  {
-    id: "video-animator",
-    title: "Motion Graphic Designer & Video Editor",
-    department: "marketing",
-    location: "Chennai, India (Hybrid)",
-    type: "Contract",
-    experience: "2+ Years",
-    description: "Produce premium explainer videos, brand trailers, and motion graphic assets for digital launch channels."
-  },
-  {
-    id: "intern-dev",
-    title: "Web Engineering Intern",
-    department: "internship",
-    location: "Chennai, India (On-Site)",
-    type: "Internship (6 Months)",
-    experience: "Freshers Welcome",
-    description: "Learn and construct semantic web components, CSS layouts, and simple ES modules. Potential for conversion to full-time."
-  }
-];
-
 /**
  * Editorial Blog Posts for Riverbird.
  */
@@ -4204,53 +3755,6 @@ const ICONS = {
 
 function getIcon(key) {
   return ICONS[key] || '';
-}
-
-function renderTestimonials(containerId) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-
-  container.innerHTML = testimonials.map(item => `
-    <div class="card-testimonial reveal stagger-item">
-      <p class="card-testimonial__quote">"${item.quote}"</p>
-      <div class="card-testimonial__author">
-        <div class="card-testimonial__avatar scale-pulse" style="background-color: var(--color-primary); color: white; display: flex; align-items: center; justify-content: center; font-weight: 700; font-family: var(--font-primary);">
-          ${item.author.charAt(0)}
-        </div>
-        <div class="card-testimonial__info">
-          <h4>${item.author}</h4>
-          <p>${item.role}, ${item.company}</p>
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-function renderCaseStudies(containerId, limit = 3) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-
-  const items = caseStudies.slice(0, limit);
-
-  container.innerHTML = items.map((study, index) => `
-    <div class="card card-showcase reveal stagger-item parallax-layer" data-speed="${0.2 + (index * 0.1)}">
-
-      <div class="card-showcase__bg morph-shape" style="background: linear-gradient(135deg, var(--color-bg-alt) 0%, rgba(245,93,45,0.15) 100%); position:absolute; width:100%; height:100%; top:0; left:0; z-index:1;"></div>
-      <div class="card-showcase__content">
-        <span class="label-text wipe-in" style="color: var(--color-primary); margin-bottom: var(--space-8);">${study.category}</span>
-        <h3 class="card-showcase__title h3">${study.title}</h3>
-        <p class="card-showcase__desc">${study.tagline}</p>
-        <div style="display: flex; gap: var(--space-24); margin-top: var(--space-16); border-top: 1px solid var(--color-border); padding-top: var(--space-16);">
-          ${study.results.map(res => `
-            <div class="reveal">
-              <div class="counter-num" style="font-family: var(--font-primary); font-size: 1.25rem; font-weight: 700; color: var(--color-primary);">${res.metric}</div>
-              <div style="font-size: 0.75rem; color: var(--color-text-muted);">${res.label}</div>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    </div>
-  `).join('');
 }
 
 function getJobIllustration(job) {
@@ -4456,6 +3960,80 @@ function renderProcessSteps(containerId) {
   container.scrollLeft = 0;
 }
 
+function initDevApproachTabs() {
+  const root = document.querySelector('#dev-approach .dev-approach-scroll');
+  if (!root) return;
+
+  const sticky = root.querySelector('.dev-approach-sticky');
+  const tabList = root.querySelector('.dev-approach-tabs');
+  const tabs = Array.from(root.querySelectorAll('.dev-approach-tab'));
+  const panels = Array.from(root.querySelectorAll('.dev-approach-card'));
+  if (!sticky || !tabList || !tabs.length || tabs.length !== panels.length) return;
+
+  root.classList.add('is-enhanced');
+  let activeIndex = -1;
+  let frame = null;
+
+  const activate = (index) => {
+    if (index === activeIndex) return;
+    activeIndex = index;
+    tabs.forEach((tab, tabIndex) => {
+      const selected = tabIndex === index;
+      tab.classList.toggle('is-active', selected);
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    panels.forEach((panel, panelIndex) => {
+      const selected = panelIndex === index;
+      panel.classList.toggle('is-active', selected);
+      panel.setAttribute('aria-hidden', String(!selected));
+      panel.inert = !selected;
+    });
+    if (window.innerWidth <= 800) {
+      const tab = tabs[index];
+      tabList.scrollTo({ left: tab.offsetLeft - tabList.offsetLeft - (tabList.clientWidth - tab.clientWidth) / 2, behavior: 'instant' });
+    }
+  };
+
+  const scrollMetrics = () => {
+    const rootTop = root.getBoundingClientRect().top + window.scrollY;
+    const stickyTop = parseFloat(getComputedStyle(sticky).top) || 0;
+    return { start: rootTop - stickyTop, range: Math.max(root.offsetHeight - sticky.offsetHeight, 1) };
+  };
+
+  const syncWithScroll = () => {
+    frame = null;
+    const { start, range } = scrollMetrics();
+    const progress = Math.max(0, Math.min(1, (window.scrollY - start) / range));
+    activate(Math.min(tabs.length - 1, Math.floor(progress * tabs.length)));
+  };
+
+  const requestSync = () => {
+    if (frame === null) frame = requestAnimationFrame(syncWithScroll);
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => {
+      const { start, range } = scrollMetrics();
+      window.scrollTo({ top: start + range * ((index + .5) / tabs.length), behavior: 'instant' });
+      activate(index);
+    });
+    tab.addEventListener('keydown', (event) => {
+      const direction = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1
+        : event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1 : 0;
+      if (!direction) return;
+      event.preventDefault();
+      const nextIndex = (index + direction + tabs.length) % tabs.length;
+      tabs[nextIndex].focus();
+      tabs[nextIndex].click();
+    });
+  });
+
+  window.addEventListener('scroll', requestSync, { passive: true });
+  window.addEventListener('resize', requestSync, { passive: true });
+  syncWithScroll();
+}
+
 function initDevStackShowcase() {
   const root = document.getElementById('dev-stack-showcase');
   if (!root) return;
@@ -4523,13 +4101,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const pageName = document.body.getAttribute('data-page');
 
-  if (pageName === 'home') {
-    renderCaseStudies('home-case-studies', 3);
-    renderTestimonials('home-testimonials');
-    initOrbitalSystem();
-  }
-  else if (pageName === 'development') {
+  if (pageName === 'development') {
     initDevStackShowcase();
+    initDevApproachTabs();
   }
   else if (pageName === 'company') {
     renderBlogs('company-blog-grid');
