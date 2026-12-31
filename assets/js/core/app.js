@@ -3488,10 +3488,44 @@ function sendBookingToWhatsApp(form) {
   return true;
 }
 
+function initBrandingEnquiryForm() {
+  const form = document.getElementById('branding-enquiry-form');
+  if (!form) return;
+
+  const phoneField = form.elements.namedItem('phone');
+  phoneField.addEventListener('input', () => phoneField.setCustomValidity(''));
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const digits = phoneField.value.replace(/\D/g, '');
+    if (digits.length < 10 || digits.length > 15) {
+      phoneField.setCustomValidity('Please enter a valid phone number (10–15 digits).');
+      phoneField.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
+    const message = [
+      'Hello RiverBird, I would like to discuss a branding project.',
+      '',
+      `Name: ${String(data.get('name') || '').trim()}`,
+      `Email: ${String(data.get('email') || '').trim()}`,
+      `Phone: ${String(data.get('phone') || '').trim()}`,
+      `Business / Brand: ${String(data.get('business') || '').trim()}`,
+      `Project Type: ${String(data.get('branding_need') || '').trim()}`,
+      `Project Brief: ${String(data.get('brief') || '').trim()}`,
+    ].join('\n');
+    const whatsappNumber = RIVERBIRD_CONTACT.phoneTel.replace(/\D/g, '');
+    window.location.assign(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`);
+  });
+}
+
 function initForms() {
   initProductionSafety();
   initBookingDateField();
   initBookingTimeField();
+  initBrandingEnquiryForm();
   bindFormSubmit('enquiry-form', 'Thank you â€” your enquiry was received. We will contact you within one business day.');
   bindFormSubmit(
     'booking-form',
@@ -3960,78 +3994,90 @@ function renderProcessSteps(containerId) {
   container.scrollLeft = 0;
 }
 
-function initDevApproachTabs() {
-  const root = document.querySelector('#dev-approach .dev-approach-scroll');
-  if (!root) return;
+function initDevApproachNodes() {
+  const flow = document.querySelector('#dev-approach .dev-approach-flow');
+  const nodes = Array.from(flow?.querySelectorAll('.dev-approach-card') || []);
+  if (!nodes.length) return;
 
-  const sticky = root.querySelector('.dev-approach-sticky');
-  const tabList = root.querySelector('.dev-approach-tabs');
-  const tabs = Array.from(root.querySelectorAll('.dev-approach-tab'));
-  const panels = Array.from(root.querySelectorAll('.dev-approach-card'));
-  if (!sticky || !tabList || !tabs.length || tabs.length !== panels.length) return;
+  const lines = flow.querySelector('.dev-approach-flow__lines');
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+  let drawFrame = null;
 
-  root.classList.add('is-enhanced');
-  let activeIndex = -1;
-  let frame = null;
+  const drawConnectors = () => {
+    drawFrame = null;
+    if (!lines) return;
 
-  const activate = (index) => {
-    if (index === activeIndex) return;
-    activeIndex = index;
-    tabs.forEach((tab, tabIndex) => {
-      const selected = tabIndex === index;
-      tab.classList.toggle('is-active', selected);
-      tab.setAttribute('aria-selected', String(selected));
-      tab.tabIndex = selected ? 0 : -1;
+    const width = flow.clientWidth;
+    const height = flow.clientHeight;
+    if (!width || !height) return;
+
+    const mobile = window.matchMedia('(max-width: 800px)').matches;
+    const paths = document.createElementNS(svgNamespace, 'g');
+    const signals = document.createElementNS(svgNamespace, 'g');
+    paths.setAttribute('class', 'dev-approach-flow__paths');
+    signals.setAttribute('class', 'dev-approach-flow__signals');
+
+    nodes.slice(0, -1).forEach((node, index) => {
+      const next = nodes[index + 1];
+      const from = {
+        left: node.offsetLeft,
+        right: node.offsetLeft + node.offsetWidth,
+        middle: node.offsetTop + node.offsetHeight / 2,
+      };
+      const to = {
+        left: next.offsetLeft,
+        top: next.offsetTop,
+        middle: next.offsetTop + next.offsetHeight / 2,
+        width: next.offsetWidth,
+      };
+
+      let pathData;
+      if (mobile) {
+        const radius = 12;
+        pathData = `M ${from.left} ${from.middle} H ${radius} Q 0 ${from.middle} 0 ${from.middle + radius} V ${to.middle - radius} Q 0 ${to.middle} ${radius} ${to.middle} H ${to.left}`;
+      } else {
+        const rightward = index % 2 === 0;
+        const startX = rightward ? from.right : from.left;
+        const endX = to.left + to.width * (rightward ? .4 : .6);
+        const radius = 22;
+        const turnX = endX + (rightward ? -radius : radius);
+        pathData = `M ${startX} ${from.middle} H ${turnX} Q ${endX} ${from.middle} ${endX} ${from.middle + radius} V ${to.top}`;
+      }
+
+      [paths, signals].forEach((group) => {
+        const path = document.createElementNS(svgNamespace, 'path');
+        path.setAttribute('d', pathData);
+        group.appendChild(path);
+      });
     });
-    panels.forEach((panel, panelIndex) => {
-      const selected = panelIndex === index;
-      panel.classList.toggle('is-active', selected);
-      panel.setAttribute('aria-hidden', String(!selected));
-      panel.inert = !selected;
-    });
-    if (window.innerWidth <= 800) {
-      const tab = tabs[index];
-      tabList.scrollTo({ left: tab.offsetLeft - tabList.offsetLeft - (tabList.clientWidth - tab.clientWidth) / 2, behavior: 'instant' });
-    }
+
+    lines.setAttribute('viewBox', `0 0 ${width} ${height}`);
+    lines.setAttribute('preserveAspectRatio', 'none');
+    lines.replaceChildren(paths, signals);
+    flow.classList.add('has-svg-connectors');
   };
 
-  const scrollMetrics = () => {
-    const rootTop = root.getBoundingClientRect().top + window.scrollY;
-    const stickyTop = parseFloat(getComputedStyle(sticky).top) || 0;
-    return { start: rootTop - stickyTop, range: Math.max(root.offsetHeight - sticky.offsetHeight, 1) };
+  const requestDraw = () => {
+    if (drawFrame === null) drawFrame = requestAnimationFrame(drawConnectors);
   };
 
-  const syncWithScroll = () => {
-    frame = null;
-    const { start, range } = scrollMetrics();
-    const progress = Math.max(0, Math.min(1, (window.scrollY - start) / range));
-    activate(Math.min(tabs.length - 1, Math.floor(progress * tabs.length)));
-  };
+  requestDraw();
+  window.addEventListener('resize', requestDraw, { passive: true });
+  if ('ResizeObserver' in window) {
+    const resizeObserver = new ResizeObserver(requestDraw);
+    resizeObserver.observe(flow);
+    nodes.forEach((node) => resizeObserver.observe(node));
+  }
+  document.fonts?.ready.then(requestDraw);
 
-  const requestSync = () => {
-    if (frame === null) frame = requestAnimationFrame(syncWithScroll);
-  };
-
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => {
-      const { start, range } = scrollMetrics();
-      window.scrollTo({ top: start + range * ((index + .5) / tabs.length), behavior: 'instant' });
-      activate(index);
-    });
-    tab.addEventListener('keydown', (event) => {
-      const direction = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1
-        : event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1 : 0;
-      if (!direction) return;
-      event.preventDefault();
-      const nextIndex = (index + direction + tabs.length) % tabs.length;
-      tabs[nextIndex].focus();
-      tabs[nextIndex].click();
-    });
-  });
-
-  window.addEventListener('scroll', requestSync, { passive: true });
-  window.addEventListener('resize', requestSync, { passive: true });
-  syncWithScroll();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-current', entry.isIntersecting);
+      });
+    }, { rootMargin: '-20% 0px -20% 0px' });
+    nodes.forEach((node) => observer.observe(node));
+  }
 }
 
 function initDevStackShowcase() {
@@ -4103,7 +4149,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (pageName === 'development') {
     initDevStackShowcase();
-    initDevApproachTabs();
+    initDevApproachNodes();
   }
   else if (pageName === 'company') {
     renderBlogs('company-blog-grid');
